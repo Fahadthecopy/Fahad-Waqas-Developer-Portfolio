@@ -431,27 +431,62 @@ export default function ClientFocusedServices() {
               >
                 {/* Banner */}
                 <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 backdrop-blur-md">
-                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6">
+                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6 mb-6">
                     <div>
                       <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-950/40 border border-blue-500/30 text-cyan-400 text-xs font-mono mb-2">
                         <Globe className="w-3.5 h-3.5" />
                         <span>Core Service 01 / Web Development & Bug Fixing</span>
                       </div>
                       <h3 className="text-white text-2xl sm:text-3xl font-bold tracking-tight">
-                        Is Your Website Losing Visitors Because of Technical Problems?
+                        Professional Website Development & Customization
                       </h3>
                       <p className="text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                        From critical JavaScript bugs to complete database-backed web portals, I engineer fast, resilient, and responsive web platforms built for business conversion.
+                        We provide modern and affordable website development services tailored to your business needs. If you already have an existing website or code, we customize it and remove unnecessary features to make it clean, simple, and professional.
                       </p>
                     </div>
 
-                    <button
-                      onClick={() => handleScrollToContact('Web Development')}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
-                    >
-                      <Wrench className="w-4 h-4" />
-                      <span>Start Your Web Project</span>
-                    </button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20need%20Professional%20Website%20Development%20services!"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Order via WhatsApp</span>
+                      </a>
+                      <button
+                        onClick={() => handleScrollToContact('Web Development')}
+                        className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <Wrench className="w-4 h-4" />
+                        <span>Inquire Online</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 4 Official Packages Micro-Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-6 border-t border-slate-800">
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[10px] uppercase font-mono text-slate-400">Basic Website</div>
+                      <div className="text-base font-extrabold text-white mt-0.5">PKR 10,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Modern design, clean layout, mobile tested & live deployment</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-cyan-500/40">
+                      <div className="text-[10px] uppercase font-mono text-cyan-400 font-bold">Professional Website</div>
+                      <div className="text-base font-extrabold text-cyan-300 mt-0.5">PKR 20,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">3-5 custom pages, contact database forms & on-page SEO</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[10px] uppercase font-mono text-purple-400">2 or 3 Websites Package</div>
+                      <div className="text-base font-extrabold text-white mt-0.5">PKR 25,000 – 30,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Multi-site package for serial founders & sister brands</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[10px] uppercase font-mono text-emerald-400">Premium High-Level</div>
+                      <div className="text-base font-extrabold text-white mt-0.5">PKR 40,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Custom backend architecture, high-end design & full support</div>
+                    </div>
                   </div>
                 </div>
 
@@ -644,27 +679,57 @@ export default function ClientFocusedServices() {
               >
                 {/* Banner */}
                 <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 backdrop-blur-md">
-                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6">
+                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6 mb-6">
                     <div>
                       <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono mb-2">
                         <Search className="w-3.5 h-3.5" />
                         <span>Core Service 02 / Complete Technical & On-Page SEO</span>
                       </div>
                       <h3 className="text-white text-2xl sm:text-3xl font-bold tracking-tight">
-                        Why Isn't Your Website Ranking on Search Engines?
+                        SEO & Keyword Research Services
                       </h3>
                       <p className="text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                        Search visibility is built on sound technical health, clean site architecture, and intent-matched content—not artificial shortcuts or false guarantees.
+                        Want to rank your website higher on Google and attract more organic traffic? We provide professional SEO, keyword research, and on-page optimization to grow your online presence.
                       </p>
                     </div>
 
-                    <button
-                      onClick={() => handleScrollToContact('Complete SEO')}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
-                    >
-                      <Search className="w-4 h-4" />
-                      <span>Request an SEO Audit</span>
-                    </button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20am%20interested%20in%20your%20SEO%20and%20Keyword%20Research%20packages!"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Order via WhatsApp</span>
+                      </a>
+                      <button
+                        onClick={() => handleScrollToContact('Complete SEO')}
+                        className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <Search className="w-4 h-4" />
+                        <span>Request an SEO Audit</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 3 SEO Packages Micro-Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-800">
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[10px] uppercase font-mono text-cyan-400">1. Keyword Research</div>
+                      <div className="text-base font-extrabold text-white mt-0.5">Starting at PKR 5,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">High-potential, low-competition keywords, search volume & competitor analysis</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-purple-500/40">
+                      <div className="text-[10px] uppercase font-mono text-purple-300 font-bold">2. On-Page SEO</div>
+                      <div className="text-base font-extrabold text-purple-200 mt-0.5">Starting at PKR 10,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Title tags, meta descriptions, H1-H3 headings, image alt & URL optimization</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-emerald-500/40">
+                      <div className="text-[10px] uppercase font-mono text-emerald-400 font-bold">3. Complete SEO Package</div>
+                      <div className="text-base font-extrabold text-emerald-300 mt-0.5">Starting at PKR 20,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Keywords, on-page optimization, competitor analysis & technical SEO audit</div>
+                    </div>
                   </div>
                 </div>
 
@@ -798,27 +863,57 @@ export default function ClientFocusedServices() {
               >
                 {/* Banner */}
                 <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 backdrop-blur-md">
-                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6">
+                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6 mb-6">
                     <div>
                       <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-xs font-mono mb-2">
                         <PenTool className="w-3.5 h-3.5" />
-                        <span>Core Service 03 / High-Converting SEO Blogging</span>
+                        <span>Core Service 03 / Professional Blogging Website Packages</span>
                       </div>
                       <h3 className="text-white text-2xl sm:text-3xl font-bold tracking-tight">
-                        A Blog Is More Than Just 1,000 Words
+                        Professional Blogging Website Packages
                       </h3>
                       <p className="text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                        Effective SEO blogging satisfies user search intent, provides clear logical structures, and delivers actionable value that turns organic visitors into inquiries.
+                        We offer professional blogging website development services at affordable prices. We will create a blog website according to your requirements, including headings, images, links, and essential blogging features.
                       </p>
                     </div>
 
-                    <button
-                      onClick={() => handleScrollToContact('SEO Blogging')}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
-                    >
-                      <PenTool className="w-4 h-4" />
-                      <span>Order Sample Article</span>
-                    </button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20want%20to%20build%20a%20Professional%20Blogging%20Website!"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Order via WhatsApp</span>
+                      </a>
+                      <button
+                        onClick={() => handleScrollToContact('SEO Blogging')}
+                        className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <PenTool className="w-4 h-4" />
+                        <span>Inquire Online</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 3 Blogging Packages Micro-Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-800">
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[10px] uppercase font-mono text-cyan-400">1. Basic Blogging Website</div>
+                      <div className="text-base font-extrabold text-white mt-0.5">PKR 15,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Professional and simple blog design, proper headings & basic images</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-emerald-500/40">
+                      <div className="text-[10px] uppercase font-mono text-emerald-400 font-bold">2. Standard Blogging Website</div>
+                      <div className="text-base font-extrabold text-emerald-300 mt-0.5">PKR 25,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Well-organized headings, categories, images & clean user-friendly layout</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-amber-500/40">
+                      <div className="text-[10px] uppercase font-mono text-amber-400 font-bold">3. Advanced Blogging Website</div>
+                      <div className="text-base font-extrabold text-amber-300 mt-0.5">PKR 30,000</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Customized blog design, images & links integrated, advanced layout & polish</div>
+                    </div>
                   </div>
                 </div>
 
@@ -1048,27 +1143,57 @@ export default function ClientFocusedServices() {
               >
                 {/* Banner */}
                 <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 backdrop-blur-md">
-                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6">
+                  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6 mb-6">
                     <div>
                       <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-pink-950/40 border border-pink-500/30 text-pink-400 text-xs font-mono mb-2">
                         <Link2 className="w-3.5 h-3.5" />
-                        <span>Core Service 05 / Ethical Guest Posting & Outreach</span>
+                        <span>Core Service 05 / Digital Marketing, Backlinks & AI Media</span>
                       </div>
                       <h3 className="text-white text-2xl sm:text-3xl font-bold tracking-tight">
-                        Build Relevant Connections, Not Random Spam Backlinks
+                        Complete Digital Marketing & AI Content Creation
                       </h3>
                       <p className="text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                        Sustainable authority comes from contextual publications on niche-relevant websites with real audiences, not private blog networks or link farms.
+                        Improve your website visibility, increase organic traffic, and grow your online business with full digital marketing, quality backlink acquisition, and creative AI posts & reels.
                       </p>
                     </div>
 
-                    <button
-                      onClick={() => handleScrollToContact('Guest Posting')}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(244,63,94,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
-                    >
-                      <Link2 className="w-4 h-4" />
-                      <span>Explore Outreach Plan</span>
-                    </button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20want%20to%20order%20AI%20Posts/Reels%20and%20Digital%20Marketing%20services!"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Order via WhatsApp</span>
+                      </a>
+                      <button
+                        onClick={() => handleScrollToContact('Digital Marketing')}
+                        className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all cursor-pointer shrink-0 flex items-center justify-center space-x-2"
+                      >
+                        <TrendingUp className="w-4 h-4" />
+                        <span>Custom Marketing Quote</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Highlights Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-800">
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-purple-500/30">
+                      <div className="text-[10px] uppercase font-mono text-purple-400">🎨 AI Post Creation</div>
+                      <div className="text-base font-extrabold text-white mt-0.5">PKR 100 / post</div>
+                      <div className="text-[11px] text-slate-400 mt-1">AI-generated images, promotional designs, product & business posts</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-cyan-500/30">
+                      <div className="text-[10px] uppercase font-mono text-cyan-400">🎬 AI Reels Creation</div>
+                      <div className="text-base font-extrabold text-cyan-300 mt-0.5">PKR 150 / reel</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Short-form videos for Instagram, Facebook, TikTok, YouTube Shorts</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[10px] uppercase font-mono text-emerald-400">🔗 Backlink Outreach</div>
+                      <div className="text-base font-extrabold text-white mt-0.5">Custom Campaign</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Contextual niche outreach, guest post opportunities & brand authority</div>
+                    </div>
                   </div>
                 </div>
 

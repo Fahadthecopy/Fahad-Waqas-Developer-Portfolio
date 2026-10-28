@@ -27,8 +27,7 @@ import {
   Sparkles,
   HelpCircle,
   Play,
-  Pause,
-  Server
+  Pause
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
@@ -313,12 +312,12 @@ export default function WebsiteErrorDiagnostics() {
                     </div>
 
                     <button
-                      onClick={() => setSelectedImageModal(diagnosticsDeskImg)}
-                      className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors flex items-center space-x-1 text-xs shrink-0 cursor-pointer"
-                      title="Inspect Full Resolution"
+                      onClick={() => setActiveTab('simulator')}
+                      className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors flex items-center space-x-1.5 text-xs shrink-0 cursor-pointer"
+                      title="Open Live Simulator"
                     >
-                      <Maximize2 className="w-3.5 h-3.5 text-cyan-400" />
-                      <span className="hidden sm:inline font-mono">Expand View</span>
+                      <Zap className="w-3.5 h-3.5 text-cyan-400" />
+                      <span className="hidden sm:inline font-mono">Live Simulator</span>
                     </button>
                   </div>
 

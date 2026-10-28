@@ -66,7 +66,9 @@ import {
   GitBranch,
   GitCommit,
   Activity,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Bot,
+  Film
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { ClientProblemRecord, OrderInvoiceRecord, InquiryMessageRecord, ProjectRecord, GitHubRepoRecord } from '../types';
@@ -2029,9 +2031,259 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
           )}
 
           {/* =========================================================================
+              VIEW: OFFICIAL PRICING PACKAGES & SERVICES DESK (activeNav === 'pricing')
+             ========================================================================= */}
+          {activeNav === 'pricing' && (
+            <div className="space-y-6">
+              {/* Header Banner */}
+              <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-md ${
+                theme === 'light' 
+                  ? 'bg-gradient-to-r from-purple-50 via-white to-cyan-50 border-purple-200 shadow-sm' 
+                  : 'bg-gradient-to-r from-purple-950/40 via-slate-900/60 to-cyan-950/40 border-purple-500/30 shadow-xl'
+              }`}>
+                <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div>
+                    <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-400 text-xs font-mono mb-3">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Official Service Rates & Transparent Catalog</span>
+                    </div>
+                    <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                      Services & Packages <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Rate Card (PKR)</span>
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                      Professional website development, blogging website packages, SEO & keyword research, complete digital marketing, and affordable AI post/reels creation.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <a
+                      href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20am%20reviewing%20your%20Service%20Packages%20and%20want%20to%20place%20an%20order!"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-md hover:scale-105 transition-all flex items-center space-x-2 cursor-pointer"
+                    >
+                      <Phone className="w-4 h-4" />
+                      <span>WhatsApp Order Desk</span>
+                    </a>
+                    <button
+                      onClick={onSwitchToPublic}
+                      className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-semibold border border-slate-700 transition-all flex items-center space-x-2 cursor-pointer"
+                    >
+                      <Eye className="w-4 h-4 text-cyan-400" />
+                      <span>View Public Pricing Section</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Code Customization & Feature Cleanup Callout */}
+              <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-950/40 via-slate-900 to-slate-900 border border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center space-x-3.5">
+                  <div className="p-2.5 rounded-xl bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                    <Wrench className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-white text-sm font-bold">Existing Website Customization & Code Cleanup</h4>
+                    <p className="text-slate-300 text-xs mt-0.5">We customize existing code, remove unnecessary features, extra profiles, and unwanted options to make your website clean, simple, and professional.</p>
+                  </div>
+                </div>
+                <a
+                  href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20have%20an%20existing%20website%20and%20need%20customization%20and%20feature%20cleanup."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-purple-600 text-white text-xs font-semibold transition-colors shrink-0"
+                >
+                  Request Code Cleanup
+                </a>
+              </div>
+
+              {/* 1. Website Development Packages */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className={`text-base font-bold flex items-center space-x-2 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                    <Globe className="w-4 h-4 text-blue-400" />
+                    <span>Website Development Packages</span>
+                  </h3>
+                  <span className="text-xs font-mono text-slate-400">4 Tier Offerings</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { name: 'Basic Website', price: 'PKR 10,000', usd: '~$36 USD', desc: 'Modern & professional design, clean layout, mobile testing, live deployment', badge: 'Entry' },
+                    { name: 'Professional Website', price: 'PKR 20,000', usd: '~$72 USD', desc: '3-5 custom pages, contact database forms, on-page SEO, code customization', badge: 'Popular', popular: true },
+                    { name: '2 or 3 Websites Package', price: 'PKR 25,000 – 30,000', usd: '~$90 - $108 USD', desc: 'Multi-site development bundle for entrepreneurs & agencies', badge: 'Bundle' },
+                    { name: 'Premium High-Level Website', price: 'PKR 40,000', usd: '~$145 USD', desc: 'Custom backend architecture, high-end UI/UX, security hardening & full support', badge: 'High-End' }
+                  ].map((pkg, i) => (
+                    <div key={i} className={`p-4 rounded-2xl border flex flex-col justify-between ${
+                      pkg.popular 
+                        ? 'bg-purple-950/30 border-cyan-400/60 shadow-md' 
+                        : theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0e1424] border-slate-800'
+                    }`}>
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[10px] font-mono uppercase text-slate-400">{pkg.badge}</span>
+                          <span className="text-[10px] font-mono text-cyan-400">{pkg.usd}</span>
+                        </div>
+                        <h4 className={`text-sm font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>{pkg.name}</h4>
+                        <div className="text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 my-1">{pkg.price}</div>
+                        <p className="text-[11px] text-slate-400 leading-relaxed">{pkg.desc}</p>
+                      </div>
+                      <a
+                        href={`https://wa.me/923000610586?text=${encodeURIComponent(`Hi Fahad! I would like to order the ${pkg.name} package (${pkg.price}).`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 text-xs font-semibold border border-slate-700 flex items-center justify-center space-x-1 transition-colors"
+                      >
+                        <span>Order on WhatsApp</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 2. Blogging Website Packages */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className={`text-base font-bold flex items-center space-x-2 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                    <PenTool className="w-4 h-4 text-emerald-400" />
+                    <span>Professional Blogging Website Packages</span>
+                  </h3>
+                  <span className="text-xs font-mono text-slate-400">Headings, Images & Content Sections</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {[
+                    { name: '1. Basic Blogging Website', price: 'PKR 15,000', usd: '~$54 USD', desc: 'Professional & simple blog design, proper headings, basic images & essential blogging features' },
+                    { name: '2. Standard Blogging Website', price: 'PKR 25,000', usd: '~$90 USD', desc: 'Organized headings & categories, images, links, clean and user-friendly layout', popular: true },
+                    { name: '3. Advanced Blogging Website', price: 'PKR 30,000', usd: '~$108 USD', desc: 'Customized blog design, images & links integrated throughout, well-structured headings & polished appearance' }
+                  ].map((pkg, i) => (
+                    <div key={i} className={`p-4 rounded-2xl border flex flex-col justify-between ${
+                      pkg.popular 
+                        ? 'bg-emerald-950/20 border-emerald-500/50 shadow-md' 
+                        : theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0e1424] border-slate-800'
+                    }`}>
+                      <div>
+                        <div className="text-[10px] font-mono text-cyan-400 mb-1">{pkg.usd}</div>
+                        <h4 className={`text-sm font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>{pkg.name}</h4>
+                        <div className="text-lg font-extrabold text-emerald-400 my-1">{pkg.price}</div>
+                        <p className="text-[11px] text-slate-400 leading-relaxed">{pkg.desc}</p>
+                      </div>
+                      <a
+                        href={`https://wa.me/923000610586?text=${encodeURIComponent(`Hi Fahad! I would like to order the ${pkg.name} package (${pkg.price}).`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 text-xs font-semibold border border-slate-700 flex items-center justify-center space-x-1 transition-colors"
+                      >
+                        <span>Order Blog Setup</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 3. SEO & Keyword Research Services */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className={`text-base font-bold flex items-center space-x-2 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                    <Search className="w-4 h-4 text-cyan-400" />
+                    <span>SEO & Keyword Research Services</span>
+                  </h3>
+                  <span className="text-xs font-mono text-slate-400">Rank Higher on Google</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {[
+                    { name: '1. Keyword Research', price: 'Starting at PKR 5,000', usd: '~$18 USD', desc: 'High-potential & low-competition keyword research, search volume, competitor keyword analysis for your niche' },
+                    { name: '2. On-Page SEO', price: 'Starting at PKR 10,000', usd: '~$36 USD', desc: 'SEO title tags, meta descriptions, H1-H3 headings, keyword optimization, image alt text & internal linking' },
+                    { name: '3. Complete SEO Package', price: 'Starting at PKR 20,000', usd: '~$72 USD', desc: 'Keyword research, on-page SEO, competitor analysis, content optimization suggestions & technical SEO audit', popular: true }
+                  ].map((pkg, i) => (
+                    <div key={i} className={`p-4 rounded-2xl border flex flex-col justify-between ${
+                      pkg.popular 
+                        ? 'bg-cyan-950/20 border-cyan-500/50 shadow-md' 
+                        : theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0e1424] border-slate-800'
+                    }`}>
+                      <div>
+                        <div className="text-[10px] font-mono text-purple-300 mb-1">{pkg.usd}</div>
+                        <h4 className={`text-sm font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>{pkg.name}</h4>
+                        <div className="text-lg font-extrabold text-cyan-400 my-1">{pkg.price}</div>
+                        <p className="text-[11px] text-slate-400 leading-relaxed">{pkg.desc}</p>
+                      </div>
+                      <a
+                        href={`https://wa.me/923000610586?text=${encodeURIComponent(`Hi Fahad! I want to order ${pkg.name} (${pkg.price}).`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 text-xs font-semibold border border-slate-700 flex items-center justify-center space-x-1 transition-colors"
+                      >
+                        <span>Order SEO Service</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4. AI Post & Reels Creation Services */}
+              <div className="p-6 rounded-3xl bg-gradient-to-br from-purple-950/50 via-slate-900 to-cyan-950/50 border border-cyan-500/40">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 pb-4 border-b border-slate-800 gap-2">
+                  <div>
+                    <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-1">
+                      <Bot className="w-3 h-3 text-cyan-400" />
+                      <span>AI POST & AI REELS CREATION SERVICES</span>
+                    </div>
+                    <h3 className="text-white text-lg font-bold">1 AI Post = PKR 100 • 1 AI Reel = PKR 150</h3>
+                  </div>
+                  <div className="text-xs font-mono text-slate-400">Instagram • Facebook • TikTok • YouTube Shorts</div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-purple-500/30">
+                    <div className="text-xs font-bold text-purple-300 flex items-center gap-1.5 mb-2">
+                      <ImageIcon className="w-4 h-4 text-purple-400" />
+                      <span>AI Post Creation (PKR 100 each)</span>
+                    </div>
+                    <ul className="text-[11px] text-slate-300 space-y-1">
+                      <li>• AI-generated promotional designs & business posts</li>
+                      <li>• Product showcase and creative social graphics</li>
+                      <li>• Tailored hashtags and platform dimensions</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-cyan-500/30">
+                    <div className="text-xs font-bold text-cyan-300 flex items-center gap-1.5 mb-2">
+                      <Film className="w-4 h-4 text-cyan-400" />
+                      <span>AI Reels Creation (PKR 150 each)</span>
+                    </div>
+                    <ul className="text-[11px] text-slate-300 space-y-1">
+                      <li>• AI-generated video reels & promotional videos</li>
+                      <li>• Product showcase reels & engaging short-form content</li>
+                      <li>• Ready to post on Instagram Reels, TikTok & Shorts</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <span className="text-xs text-slate-400 italic">Affordable pricing, creative and professional content customized for your brand.</span>
+                  <a
+                    href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20want%20to%20order%20AI%20Posts%20and%20AI%20Reels%20for%20my%20business!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-md hover:scale-105 transition-all"
+                  >
+                    Order AI Posts & Reels Now
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          )}
+
+          {/* =========================================================================
               FALLBACK / OTHER NAV VIEWS (Services, Case Studies, etc.)
              ========================================================================= */}
-          {['services', 'case-studies', 'payments', 'pricing', 'blog', 'analytics', 'messages', 'reviews', 'faq', 'downloads'].includes(activeNav) && (
+          {['services', 'case-studies', 'payments', 'blog', 'analytics', 'messages', 'reviews', 'faq', 'downloads'].includes(activeNav) && (
             <div className={`p-8 rounded-3xl border text-center space-y-4 ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0d1222] border-slate-800'
             }`}>

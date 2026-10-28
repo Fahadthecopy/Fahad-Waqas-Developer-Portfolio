@@ -22,6 +22,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'services', label: 'Services' },
+  { id: 'pricing', label: 'Pricing & Packages' },
   { id: 'portfolio', label: 'Projects' },
   { id: 'diagnostics', label: 'Diagnostics' },
   { id: 'about', label: 'About' },

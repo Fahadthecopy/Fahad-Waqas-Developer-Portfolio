@@ -361,13 +361,20 @@ export default function Contact() {
                       onChange={handleInputChange}
                       className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-purple-500 transition-colors"
                     >
-                      <option value="web_development">Web Development</option>
-                      <option value="bug_fixing">Bug Fixing & Repairs</option>
-                      <option value="complete_seo">Complete Technical SEO</option>
-                      <option value="seo_blogging">SEO Blogging & Content</option>
-                      <option value="keyword_research">Keyword Research</option>
-                      <option value="guest_posting">Guest Posting Strategy</option>
-                      <option value="complete_growth">Complete Growth Package</option>
+                      <option value="web_dev_basic">Basic Website (PKR 10,000)</option>
+                      <option value="web_dev_pro">Professional Website (PKR 20,000)</option>
+                      <option value="web_dev_bundle">2 or 3 Websites Package (PKR 25,000 - 30,000)</option>
+                      <option value="web_dev_premium">Premium High-Level Website (PKR 40,000)</option>
+                      <option value="web_customization">Existing Website Customization & Code Cleanup</option>
+                      <option value="blog_basic">Basic Blogging Website (PKR 15,000)</option>
+                      <option value="blog_standard">Standard Blogging Website (PKR 25,000)</option>
+                      <option value="blog_advanced">Advanced Blogging Website (PKR 30,000)</option>
+                      <option value="seo_keywords">Keyword Research (From PKR 5,000)</option>
+                      <option value="seo_onpage">On-Page SEO (From PKR 10,000)</option>
+                      <option value="seo_complete">Complete SEO Package (From PKR 20,000)</option>
+                      <option value="digital_marketing">Complete Digital Marketing (7 Pillars)</option>
+                      <option value="ai_posts_reels">AI Post & AI Reels Creation (From PKR 100)</option>
+                      <option value="bug_fixing">Website Bug Fixing & Troubleshooting</option>
                     </select>
                   </div>
 
@@ -379,11 +386,12 @@ export default function Contact() {
                       onChange={handleInputChange}
                       className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-purple-500 transition-colors"
                     >
-                      <option value="10_25">$10 – $25 (Starter / Quick Fix)</option>
-                      <option value="50_100">$50 – $100 (Standard Website)</option>
-                      <option value="250">$250 (Advanced Full-Stack)</option>
-                      <option value="500_plus">$500+ (Business Solution)</option>
-                      <option value="1000_plus">$1,000+ (Custom SaaS / Retainer)</option>
+                      <option value="pkr_100_5000">PKR 100 – 5,000 (AI Posts/Reels / Keywords)</option>
+                      <option value="pkr_10000">PKR 10,000 (Basic Website / On-Page SEO)</option>
+                      <option value="pkr_15000_20000">PKR 15,000 – 20,000 (Pro Website / Blog / Complete SEO)</option>
+                      <option value="pkr_25000_30000">PKR 25,000 – 30,000 (Multi-Site / Standard-Adv Blog)</option>
+                      <option value="pkr_40000">PKR 40,000 (Premium High-Level Website)</option>
+                      <option value="custom">Custom Retainer / Ongoing Marketing</option>
                     </select>
                   </div>
 
