@@ -81,13 +81,13 @@ export default function BackgroundCustomizer({
   ];
 
   return (
-    <div className="p-6 space-y-6 max-h-[85vh] overflow-y-auto custom-scrollbar">
+    <div className="p-4 sm:p-6 space-y-6 max-h-[85vh] overflow-y-auto custom-scrollbar">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4 pr-10">
+        <div className="min-w-0">
           <div className="flex items-center space-x-2">
-            <Palette className="w-5 h-5 text-cyan-400" />
-            <h3 className="text-lg font-bold text-white tracking-tight">
+            <Palette className="w-5 h-5 text-sky-400 shrink-0" />
+            <h3 className="text-base sm:text-lg font-display font-bold text-white tracking-tight">
               Theme & Background Studio
             </h3>
           </div>
@@ -96,8 +96,8 @@ export default function BackgroundCustomizer({
           </p>
         </div>
 
-        <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-[11px] font-mono">
-          <Zap className="w-3 h-3 animate-pulse" />
+        <div className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-[11px] font-mono shrink-0">
+          <Zap className="w-3 h-3" />
           <span>Real-Time Sync</span>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function BackgroundCustomizer({
         <label className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-3 block">
           1. Color Theme Mode
         </label>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             { id: 'dark', label: 'Dark Mode', icon: Moon, desc: 'Optimized high contrast dark' },
             { id: 'light', label: 'Light Mode', icon: Sun, desc: 'Clean crisp daylight theme' },
@@ -121,13 +121,13 @@ export default function BackgroundCustomizer({
                 onClick={() => onThemeChange(t.id as ThemeMode)}
                 className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? 'bg-blue-600/20 border-blue-500 text-white shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/40'
-                    : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                    ? 'bg-sky-500/12 border-sky-400/60 text-white ring-1 ring-sky-400/30'
+                    : 'bg-white/[0.03] border-white/[0.08] text-slate-400 hover:text-slate-200 hover:border-white/[0.16]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Icon className={`w-5 h-5 ${isSelected ? 'text-blue-400' : 'text-slate-400'}`} />
-                  {isSelected && <Check className="w-4 h-4 text-blue-400" />}
+                  <Icon className={`w-5 h-5 ${isSelected ? 'text-sky-400' : 'text-slate-400'}`} />
+                  {isSelected && <Check className="w-4 h-4 text-sky-400" />}
                 </div>
                 <div className="text-xs font-bold text-white">{t.label}</div>
                 <div className="text-[10px] text-slate-400 mt-0.5 leading-tight">{t.desc}</div>
@@ -143,7 +143,7 @@ export default function BackgroundCustomizer({
           <label className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
             2. Application Canvas & Particle Background
           </label>
-          <span className="text-[11px] font-mono text-cyan-400">{backgroundOptions.length} Styles Available</span>
+          <span className="text-[11px] font-mono text-sky-400">{backgroundOptions.length} Styles Available</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -155,20 +155,20 @@ export default function BackgroundCustomizer({
                 onClick={() => onBackgroundStyleChange(bg.id)}
                 className={`p-3.5 rounded-2xl border text-left transition-all duration-200 relative overflow-hidden group cursor-pointer ${
                   isSelected
-                    ? 'border-purple-500 bg-slate-900/90 ring-1 ring-purple-500/40 shadow-lg shadow-purple-500/10'
-                    : 'border-slate-800/80 bg-slate-900/40 hover:border-slate-700'
+                    ? 'border-sky-400/60 bg-sky-500/10 ring-1 ring-sky-400/30'
+                    : 'border-white/[0.08] bg-white/[0.03] hover:border-white/[0.16]'
                 }`}
               >
                 <div className="flex items-center space-x-3">
                   {/* Visual Preview Box */}
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${bg.preview} border border-slate-700 shrink-0 flex items-center justify-center shadow-inner`}>
-                    <Sparkles className="w-4 h-4 text-cyan-300 opacity-80" />
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${bg.preview} border border-white/[0.12] shrink-0 flex items-center justify-center shadow-inner`}>
+                    <Sparkles className="w-4 h-4 text-sky-300 opacity-80" />
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white truncate">{bg.name}</span>
-                      {isSelected && <Check className="w-3.5 h-3.5 text-purple-400 shrink-0 ml-1" />}
+                      {isSelected && <Check className="w-3.5 h-3.5 text-sky-400 shrink-0 ml-1" />}
                     </div>
                     <p className="text-[10px] text-slate-400 mt-0.5 line-clamp-2 leading-relaxed">
                       {bg.desc}
@@ -182,8 +182,8 @@ export default function BackgroundCustomizer({
       </div>
 
       {/* 3. Verified Developer Portrait */}
-      <div className="p-4 rounded-2xl bg-slate-900/50 border border-slate-800 flex items-center space-x-3.5">
-        <div className="w-12 h-12 rounded-xl overflow-hidden border border-cyan-400/60 shadow-md shrink-0 bg-slate-950">
+      <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center space-x-3.5">
+        <div className="w-12 h-12 rounded-xl overflow-hidden border border-sky-400/40 shadow-sm shrink-0 bg-[#050811]">
           <img 
             src={portraitStudio} 
             alt="Muhammad Fahad Waqas" 
@@ -194,7 +194,7 @@ export default function BackgroundCustomizer({
         <div className="flex-1 min-w-0">
           <div className="flex items-center space-x-1.5">
             <span className="text-xs font-bold text-white">Muhammad Fahad Waqas</span>
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
           </div>
           <p className="text-[11px] text-slate-400">
             Approved portfolio portrait applied consistently across all sections.
@@ -203,13 +203,13 @@ export default function BackgroundCustomizer({
       </div>
 
       {/* Footer controls */}
-      <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
+      <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={() => {
             onThemeChange('dark');
             onBackgroundStyleChange('deep_space');
           }}
-          className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs flex items-center space-x-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:border-white/[0.16] text-xs flex items-center space-x-1.5 transition-colors cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Reset to Default</span>
@@ -218,7 +218,7 @@ export default function BackgroundCustomizer({
         {onClose && (
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-md hover:scale-105 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs shadow-sm transition-colors cursor-pointer"
           >
             Apply & Save
           </button>

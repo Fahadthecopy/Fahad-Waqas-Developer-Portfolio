@@ -22,9 +22,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'services', label: 'Services' },
-  { id: 'pricing', label: 'Pricing & Packages' },
   { id: 'portfolio', label: 'Projects' },
-  { id: 'diagnostics', label: 'Diagnostics' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -61,6 +59,22 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu on Escape or resize to desktop
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
   const scrollToSection = (id: string) => {
     setIsOpen(false);
     const element = document.getElementById(id);
@@ -77,47 +91,46 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
   return (
     <header 
       id="navbar"
-      className={`sticky top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`sticky top-0 left-0 w-full z-50 transition-colors duration-200 ${
         scrolled 
-          ? 'bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20 py-3' 
-          : 'bg-slate-950/40 backdrop-blur-sm border-b border-slate-800/30 py-4'
+          ? 'bg-[#050811]/95 backdrop-blur-xl border-b border-white/[0.08] shadow-md py-2.5 sm:py-3' 
+          : 'bg-[#050811]/80 backdrop-blur-md border-b border-white/[0.06] py-3 sm:py-3.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl 2xl:max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
           {/* Brand / Logo */}
-          <div 
+          <button
+            type="button"
             onClick={() => scrollToSection('home')}
             id="nav-logo"
-            className="flex items-center space-x-3 cursor-pointer group"
+            className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group min-w-0 shrink text-left"
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden border border-slate-700/80 group-hover:border-cyan-400/80 shadow-md group-hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] transition-all duration-300 bg-slate-900 shrink-0">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden border border-white/15 group-hover:border-sky-400/50 transition-colors duration-200 bg-[#0b101e] shrink-0">
               <img 
                 src={currentPortraitUrl} 
                 alt="Fahad Waqas" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+                className="w-full h-full object-cover" 
                 referrerPolicy="no-referrer" 
               />
             </div>
             
-            <div className="flex flex-col">
-              <span className="text-white font-semibold tracking-tight text-base sm:text-lg group-hover:text-cyan-300 transition-colors leading-tight">
-                Fahad Waqas
+            <div className="flex flex-col min-w-0">
+              <span className="text-white font-display font-semibold tracking-tight text-sm sm:text-base xl:text-lg group-hover:text-sky-300 transition-colors duration-200 leading-tight flex items-center gap-1.5 whitespace-nowrap">
+                <span className="truncate">Fahad Waqas</span>
+                <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
               </span>
-              <div className="flex items-center space-x-1.5 mt-0.5">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[11px] font-medium text-slate-400 tracking-normal">
-                  Full-Stack Dev
-                </span>
-              </div>
+              <span className="text-[10px] sm:text-[11px] font-mono text-sky-400/90 tracking-normal whitespace-nowrap truncate">
+                Full-Stack Developer
+              </span>
             </div>
-          </div>
+          </button>
 
-          {/* Center Navigation - Desktop */}
+          {/* Center Navigation - Desktop (1024px+) */}
           <nav 
             id="desktop-menu"
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center bg-slate-900/60 border border-slate-800/80 rounded-full px-1.5 py-1 backdrop-blur-md shadow-inner"
+            className="hidden lg:flex items-center bg-[#0b101e]/90 border border-white/[0.08] rounded-full px-1 py-1 backdrop-blur-xl shadow-sm min-w-0"
           >
             {navItems.map(item => {
               const isActive = activeSection === item.id;
@@ -126,19 +139,12 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
                   key={item.id}
                   id={`nav-item-${item.id}`}
                   onClick={() => scrollToSection(item.id)}
-                  className={`relative px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer ${
+                  className={`relative px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium rounded-full transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive 
-                      ? 'text-white' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'text-white font-semibold bg-white/[0.08] border border-sky-400/35' 
+                      : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent'
                   }`}
                 >
-                  {isActive && (
-                    <motion.div
-                      layoutId="active-nav-pill"
-                      className="absolute inset-0 bg-slate-800 rounded-full border border-slate-700/60 shadow-sm -z-10"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    />
-                  )}
                   <span>{item.label}</span>
                 </button>
               );
@@ -146,16 +152,16 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
           </nav>
 
           {/* Right Action / CTA */}
-          <div className="flex items-center space-x-2 sm:space-x-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20want%20to%20join%20your%20WhatsApp%20Channel%20for%20website%20tips%20and%20tech%20support!"
               target="_blank"
               rel="noopener noreferrer"
               id="nav-whatsapp-channel-btn"
-              className="hidden lg:inline-flex items-center space-x-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 px-3 py-2 rounded-xl transition-all cursor-pointer"
+              className="hidden 2xl:inline-flex items-center space-x-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/30 hover:border-emerald-400/50 px-3 py-2 rounded-xl transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
               title="Join Fahad's WhatsApp Channel"
             >
-              <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+              <Radio className="w-3.5 h-3.5 text-emerald-400" />
               <span>WhatsApp Channel</span>
             </a>
 
@@ -163,10 +169,10 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
               <button
                 onClick={onOpenDashboard}
                 id="nav-dashboard-btn"
-                className="hidden xl:flex items-center space-x-1.5 text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 hover:bg-slate-850 transition-all cursor-pointer"
+                className="hidden xl:flex items-center space-x-1.5 text-xs font-medium text-slate-300 hover:text-white px-2.5 xl:px-3 py-2 rounded-xl border border-white/[0.1] hover:border-sky-400/40 bg-white/[0.03] hover:bg-white/[0.07] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
                 title="Open Client Solution Engine"
               >
-                <LayoutDashboard className="w-3.5 h-3.5 text-cyan-400" />
+                <LayoutDashboard className="w-3.5 h-3.5 text-sky-400" />
                 <span>Dashboard</span>
               </button>
             )}
@@ -174,36 +180,38 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
             <button
               onClick={() => scrollToSection('contact')}
               id="nav-cta-btn"
-              className="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 px-3.5 sm:px-4 py-2 rounded-xl shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center space-x-1.5 text-[11px] sm:text-xs xl:text-sm font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 px-2.5 sm:px-3.5 xl:px-4 py-1.5 sm:py-2 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer font-sans whitespace-nowrap shrink-0"
             >
-              <span>Get in Touch</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="hidden min-[375px]:inline">Get in Touch</span>
+              <span className="min-[375px]:hidden">Contact</span>
+              <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
             </button>
 
-            {/* Mobile Hamburger Toggle */}
+            {/* Mobile & Tablet Hamburger Toggle (< 1024px) */}
             <button
               id="mobile-menu-btn"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}
-              className="md:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/40 cursor-pointer transition-colors"
+              aria-controls="mobile-menu-drawer"
+              className="lg:hidden p-2 rounded-xl bg-[#0b101e] border border-white/[0.1] hover:border-white/[0.2] hover:bg-white/[0.05] text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/40 cursor-pointer transition-colors duration-200 shrink-0"
             >
-              {isOpen ? <X className="w-5 h-5 text-cyan-400" /> : <Menu className="w-5 h-5 text-slate-300" />}
+              {isOpen ? <X className="w-5 h-5 text-sky-400" /> : <Menu className="w-5 h-5 text-slate-300" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile & Tablet Menu Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             id="mobile-menu-drawer"
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="md:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-xl border-b border-slate-800/80 px-5 pt-3 pb-6 shadow-2xl space-y-1"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="lg:hidden absolute top-full left-0 w-full bg-[#050811]/98 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-6 pt-3 pb-6 shadow-2xl space-y-1 max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
             <div className="space-y-1">
               {navItems.map(item => {
@@ -212,15 +220,15 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                    className={`flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-medium transition-colors duration-200 cursor-pointer ${
                       isActive
-                        ? 'bg-slate-900 text-cyan-400 border border-slate-800 font-semibold'
-                        : 'text-slate-300 hover:bg-slate-900/60 hover:text-white'
+                        ? 'bg-white/[0.08] text-sky-300 border border-white/[0.1] font-semibold'
+                        : 'text-slate-300 hover:bg-white/[0.04] hover:text-white border border-transparent'
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
                     )}
                   </button>
                 );
@@ -228,15 +236,15 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
             </div>
 
             {/* Mobile Action Controls */}
-            <div className="pt-3 mt-2 border-t border-slate-800/80 space-y-2">
+            <div className="pt-3 mt-2 border-t border-white/[0.08] space-y-2">
               <a
                 href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20want%20to%20join%20your%20WhatsApp%20Channel%20for%20website%20tips%20and%20tech%20support!"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/20 cursor-pointer transition-colors"
+                className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/15 cursor-pointer transition-colors duration-200 text-center"
               >
-                <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
+                <Radio className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Join WhatsApp Channel (+92 300 0610586)</span>
               </a>
 
@@ -246,16 +254,16 @@ export default function Navbar({ onOpenDashboard }: NavbarProps) {
                     setIsOpen(false);
                     onOpenDashboard();
                   }}
-                  className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-xs font-medium text-slate-300 hover:text-white cursor-pointer transition-colors"
+                  className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-slate-300 hover:text-white cursor-pointer transition-colors duration-200"
                 >
-                  <LayoutDashboard className="w-4 h-4 text-cyan-400" />
+                  <LayoutDashboard className="w-4 h-4 text-sky-400 shrink-0" />
                   <span>Open Client Solution Engine</span>
                 </button>
               )}
 
               <button
                 onClick={() => scrollToSection('contact')}
-                className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold shadow-md shadow-cyan-500/20 cursor-pointer"
+                className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-sm font-semibold shadow-sm cursor-pointer transition-colors duration-200"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4" />

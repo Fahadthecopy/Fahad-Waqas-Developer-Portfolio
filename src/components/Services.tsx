@@ -96,20 +96,18 @@ export default function Services() {
     <section 
       id="services" 
       ref={containerRef}
-      className="py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8"
+      className="py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
-      <div className="absolute inset-0 bg-slate-950/10 pointer-events-none" />
-
       <div className="max-w-7xl mx-auto">
         {/* Section Heading */}
         <div className="text-center mb-16">
-          <h3 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2 drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
+          <h3 className="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">
             03 / Value Provision
           </h3>
-          <h2 className="text-white text-3xl sm:text-4xl font-bold tracking-tight">
-            Services & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">What I Can Build</span>
+          <h2 className="font-display text-white text-3xl sm:text-4xl font-bold tracking-tight">
+            Services & <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">What I Can Build</span>
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-sky-400 to-indigo-500 mx-auto mt-5 rounded-full" />
         </div>
 
         {/* Services Bento-like Grid */}
@@ -119,19 +117,19 @@ export default function Services() {
             return (
               <motion.div
                 key={service.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: idx * 0.05 }}
-                className="p-6 sm:p-8 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-purple-500/30 hover:bg-slate-900/60 hover:shadow-[0_0_30px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col justify-between group cursor-default"
+                transition={{ duration: 0.5, delay: idx * 0.04 }}
+                className="p-6 sm:p-8 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-default"
               >
                 <div>
-                  {/* Glowing Icon Header */}
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-950/40 to-cyan-950/40 border border-purple-500/20 flex items-center justify-center mb-6 shadow-md group-hover:border-cyan-400/50 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all duration-300">
-                    <Icon className="w-6 h-6 text-purple-400 group-hover:text-cyan-400 transition-colors" />
+                  {/* Icon Header */}
+                  <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center mb-6 group-hover:border-sky-400/50 transition-all duration-200">
+                    <Icon className="w-6 h-6 text-sky-400 group-hover:text-sky-300 transition-colors" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-white text-lg font-bold tracking-wide group-hover:text-cyan-400 transition-colors mb-3">
+                  <h3 className="font-display text-white text-lg font-bold tracking-wide group-hover:text-sky-300 transition-colors mb-3">
                     {service.title}
                   </h3>
 
@@ -142,10 +140,10 @@ export default function Services() {
                 </div>
 
                 {/* Features list */}
-                <ul className="space-y-2 border-t border-slate-800/60 pt-4">
+                <ul className="space-y-2 border-t border-white/[0.06] pt-4">
                   {service.features.map(feat => (
-                    <li key={feat} className="text-xs text-slate-500 flex items-center">
-                      <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 mr-2 shrink-0 animate-pulse" />
+                    <li key={feat} className="text-xs text-slate-400 flex items-center">
+                      <div className="w-1.5 h-1.5 rounded-full bg-sky-400 mr-2 shrink-0" />
                       <span>{feat}</span>
                     </li>
                   ))}

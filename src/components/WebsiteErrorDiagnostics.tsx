@@ -175,43 +175,39 @@ export default function WebsiteErrorDiagnostics() {
     <section 
       id="diagnostics" 
       ref={sectionRef} 
-      className="py-20 relative overflow-hidden transition-colors duration-300"
+      className="py-16 sm:py-24 relative overflow-x-clip transition-colors duration-300 border-t border-white/[0.06]"
     >
-      {/* Subtle background ambient glows */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-mono mb-4"
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.25 }}
+            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/25 text-red-300 text-xs font-mono mb-4"
           >
-            <AlertTriangle className="w-3.5 h-3.5 text-red-400 animate-pulse" />
+            <AlertTriangle className="w-3.5 h-3.5 text-red-400 shrink-0" />
             <span>Emergency Website Diagnostics & Error Resolution Center</span>
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight ${
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.25 }}
+            className={`font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight ${
               theme === 'light' ? 'text-slate-900' : 'text-white'
             }`}
           >
             Apex Web Diagnostics & <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-400 to-cyan-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-sky-400">
               Instant Website Error Fixing
             </span>
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.25 }}
             className="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed"
           >
             From fatal 500 server crashes and 404 redirect loops to high-latency database spikes and security breaches — real-time web audits, continuous error telemetry, and rapid emergency bug repair.
@@ -219,9 +215,9 @@ export default function WebsiteErrorDiagnostics() {
 
           {/* Mode Switcher Tabs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.25 }}
             className="flex flex-wrap items-center justify-center gap-2 mt-8"
           >
             <button
@@ -276,36 +272,36 @@ export default function WebsiteErrorDiagnostics() {
            ========================================================================= */}
         {activeTab === 'visual' && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
             className="space-y-10"
           >
             {/* Split Visual Showcase: Left (Apex Diagnostics Monitor), Right (Neon Alert Beacon + Incident Protocol) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               {/* Primary Diagnostic Screen Preview */}
               <div className="lg:col-span-8 flex flex-col">
-                <div className={`p-5 sm:p-7 rounded-3xl border relative overflow-hidden backdrop-blur-md flex flex-col justify-between flex-1 ${
+                <div className={`p-4 sm:p-7 rounded-3xl border relative overflow-hidden backdrop-blur-md flex flex-col justify-between flex-1 ${
                   theme === 'light'
                     ? 'bg-white border-slate-200 shadow-xl'
                     : 'bg-[#0a0f1d] border-red-500/30 shadow-2xl'
                 }`}>
                   {/* Top Bar */}
-                  <div className="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-800">
-                    <div className="flex items-center space-x-3">
-                      <div className="p-2.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-400">
+                  <div className="flex flex-wrap items-start sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-800">
+                    <div className="flex items-start sm:items-center space-x-3 min-w-0 flex-1">
+                      <div className="p-2.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-400 shrink-0">
                         <Activity className="w-5 h-5" />
                       </div>
-                      <div>
-                        <div className="flex items-center space-x-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h3 className={`text-base sm:text-lg font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                             APEX Web Diagnostics Workstation
                           </h3>
-                          <span className="px-2 py-0.5 text-[10px] font-mono bg-emerald-950 text-emerald-300 border border-emerald-500/30 rounded-full">
+                          <span className="px-2 py-0.5 text-[10px] font-mono bg-emerald-950 text-emerald-300 border border-emerald-500/30 rounded-full shrink-0">
                             LIVE MONITORING
                           </span>
                         </div>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-400 mt-0.5">
                           High-resolution telemetry console tracking HTTP error codes, CPU/Memory spikes, broken links, and latency bottlenecks.
                         </p>
                       </div>
@@ -322,66 +318,66 @@ export default function WebsiteErrorDiagnostics() {
                   </div>
 
                   {/* Interactive Live Telemetry Console */}
-                  <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col font-mono text-xs">
+                  <div className="rounded-2xl overflow-hidden border border-cyan-500/30 bg-[#030716] flex flex-col font-mono text-xs shadow-lg relative">
                     {/* Console Header Bar */}
-                    <div className="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <div className="flex space-x-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
+                    <div className="px-3 sm:px-4 py-2.5 bg-[#060c26] border-b border-cyan-500/30 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center space-x-2 min-w-0 flex-1">
+                        <div className="flex space-x-1.5 shrink-0">
+                          <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
                         </div>
-                        <span className="text-[11px] text-slate-400 font-mono ml-2">apex-telemetry-cluster://node-01.live</span>
+                        <span className="text-[11px] text-cyan-300 font-mono ml-2 tracking-wider truncate">apex-telemetry-cluster://node-01.live</span>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-[11px] text-emerald-400">INGESTING PACKETS</span>
+                      <div className="flex items-center space-x-2 shrink-0">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                        <span className="text-[10px] sm:text-[11px] text-emerald-400 font-semibold tracking-wide">INGESTING PACKETS</span>
                       </div>
                     </div>
 
                     {/* Live Terminal Log Stream */}
-                    <div className="p-4 space-y-2 bg-slate-950/95 font-mono text-[11px] leading-relaxed max-h-60 overflow-y-auto">
+                    <div className="p-4 space-y-2 bg-[#030614]/95 font-mono text-[11px] leading-relaxed max-h-60 overflow-y-auto">
                       <div className="flex items-start space-x-2">
                         <span className="text-slate-500">[08:42:15]</span>
-                        <span className="text-cyan-400">INFO:</span>
+                        <span className="text-cyan-400 font-bold">INFO:</span>
                         <span className="text-slate-300">Heartbeat check on root load-balancer — 200 OK (38ms)</span>
                       </div>
                       <div className="flex items-start space-x-2">
                         <span className="text-slate-500">[08:42:18]</span>
-                        <span className="text-amber-400">WARN:</span>
+                        <span className="text-amber-400 font-bold">WARN:</span>
                         <span className="text-slate-300">Memory usage hit 84% on cache daemon /var/run/redis.sock</span>
                       </div>
                       <div className="flex items-start space-x-2">
                         <span className="text-slate-500">[08:42:20]</span>
-                        <span className="text-red-400">ERROR:</span>
+                        <span className="text-red-400 font-bold">ERROR:</span>
                         <span className="text-slate-200">HTTP 500 Internal Server Error trapped at /checkout/api/v1 — Database pool deadlock resolved via auto-failover</span>
                       </div>
                       <div className="flex items-start space-x-2">
                         <span className="text-slate-500">[08:42:22]</span>
-                        <span className="text-emerald-400">RESOLVE:</span>
+                        <span className="text-emerald-400 font-bold">RESOLVE:</span>
                         <span className="text-slate-300">Subprocess re-allocated, 404 URL redirected via 301 SEO mapping table</span>
                       </div>
                       <div className="flex items-start space-x-2">
                         <span className="text-slate-500">[08:42:25]</span>
-                        <span className="text-purple-400">AUDIT:</span>
+                        <span className="text-purple-400 font-bold">AUDIT:</span>
                         <span className="text-slate-300">Core Web Vitals LCP 1.1s, CLS 0.01 — W3C compliance 100%</span>
                       </div>
                     </div>
 
                     {/* Bottom overlay status */}
-                    <div className="p-3 bg-slate-900/60 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                    <div className="p-3 bg-[#060c24]/90 border-t border-cyan-500/25 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                       <div className="flex items-center space-x-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
-                        <span className="text-slate-300">Telemetry Health: Operational</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0" />
+                        <span className="text-slate-200">Telemetry Health: Operational</span>
                       </div>
-                      <div className="flex items-center space-x-3 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px]">
                         <span className="text-amber-400">CPU: 32% (Stable)</span>
-                        <span className="text-slate-600">•</span>
+                        <span className="text-slate-600 hidden min-[375px]:inline">•</span>
                         <span className="text-cyan-400">Latency: 42ms</span>
-                        <span className="text-slate-600">•</span>
+                        <span className="text-slate-600 hidden min-[375px]:inline">•</span>
                         <button
                           onClick={() => setActiveTab('simulator')}
-                          className="px-2.5 py-1 rounded bg-gradient-to-r from-red-600 to-amber-600 text-white font-bold text-[10px] hover:scale-105 transition-transform cursor-pointer"
+                          className="px-2.5 py-1 rounded bg-gradient-to-r from-red-600 via-orange-600 to-amber-600 hover:brightness-105 text-white font-bold text-[10px] transition-all duration-200 cursor-pointer"
                         >
                           Launch Fix Simulator →
                         </button>
@@ -390,7 +386,7 @@ export default function WebsiteErrorDiagnostics() {
                   </div>
 
                   {/* 4 Feature Pillars Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-800/80">
+                  <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-800/80">
                     <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
                       <div className="text-[10px] font-mono text-red-400">HTTP ERRORS</div>
                       <div className="text-sm font-bold text-white mt-0.5">500 / 404 / 502</div>
@@ -424,21 +420,20 @@ export default function WebsiteErrorDiagnostics() {
                     : 'bg-[#0a0f1d] border-cyan-500/30 shadow-2xl'
                 }`}>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 text-[11px] font-mono">
-                      <Radio className="w-3 h-3 text-cyan-400 animate-pulse" />
+                    <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-[11px] font-mono">
+                      <Radio className="w-3 h-3 text-sky-400" />
                       <span>Instant Alert Dispatch</span>
                     </div>
 
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/25">
                       ON-CALL ACTIVE
                     </span>
                   </div>
 
                   {/* Interactive Status Radar Display */}
-                  <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center text-center mb-4 relative overflow-hidden">
-                    <div className="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-3 relative">
-                      <div className="absolute inset-0 rounded-full border border-cyan-400/40 animate-ping opacity-30" />
-                      <Server className="w-7 h-7 text-cyan-400" />
+                  <div className="p-4 rounded-2xl bg-[#050811] border border-white/[0.08] flex flex-col items-center justify-center text-center mb-4 relative overflow-hidden">
+                    <div className="w-16 h-16 rounded-full bg-sky-500/10 border border-sky-400/25 flex items-center justify-center mb-3 relative">
+                      <Server className="w-7 h-7 text-sky-400" />
                     </div>
                     <div className="text-sm font-bold text-white font-mono">24/7 WEBHOOK LISTENER</div>
                     <p className="text-[11px] text-slate-400 mt-1">Listening on SSL port 443 with encrypted payload signature verification</p>
@@ -503,10 +498,10 @@ export default function WebsiteErrorDiagnostics() {
            ========================================================================= */}
         {activeTab === 'simulator' && (
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className={`p-6 sm:p-8 rounded-3xl border backdrop-blur-md space-y-6 ${
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+            className={`p-4 sm:p-6 md:p-8 rounded-3xl border backdrop-blur-md space-y-6 ${
               theme === 'light'
                 ? 'bg-white border-slate-200 shadow-xl'
                 : 'bg-[#080c18] border-purple-500/30 shadow-2xl'
@@ -514,13 +509,13 @@ export default function WebsiteErrorDiagnostics() {
           >
             {/* Simulator Control Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-              <div className="flex items-center space-x-3">
-                <div className="p-3 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 text-white shadow-lg">
-                  <Server className="w-6 h-6" />
+              <div className="flex items-start sm:items-center space-x-3 min-w-0">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 text-white shadow-md shrink-0">
+                  <Server className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <h3 className={`text-xl sm:text-2xl font-bold font-mono tracking-tight ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className={`text-lg sm:text-2xl font-bold font-mono tracking-tight ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                       APEX WEB DIAGNOSTICS
                     </h3>
                     <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-red-950 text-red-400 border border-red-500/30">
@@ -533,7 +528,7 @@ export default function WebsiteErrorDiagnostics() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   onClick={handleResetSimulator}
                   className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700 transition-colors cursor-pointer"
@@ -668,9 +663,9 @@ export default function WebsiteErrorDiagnostics() {
                       </div>
                     </div>
 
-                    {/* Glowing Lock Security Badge */}
-                    <div className="sm:col-span-6 flex flex-col items-center justify-center p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                      <div className="p-3 rounded-2xl bg-red-950/60 border border-red-500/40 text-red-400 shadow-lg shadow-red-500/20 mb-2 animate-pulse">
+                    {/* Lock Security Badge */}
+                    <div className="sm:col-span-6 flex flex-col items-center justify-center p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+                      <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 mb-2">
                         <Lock className="w-6 h-6" />
                       </div>
                       <span className="text-xs font-mono font-bold text-white">SSL/HTTPS: SECURE</span>
@@ -781,7 +776,7 @@ export default function WebsiteErrorDiagnostics() {
                   </p>
                 </div>
 
-                <div className="flex items-center space-x-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <Filter className="w-3.5 h-3.5 text-slate-400" />
                   {['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].map((sev) => (
                     <button
@@ -801,7 +796,7 @@ export default function WebsiteErrorDiagnostics() {
 
               {/* Table wrapper */}
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs font-mono">
+                <table className="w-full min-w-[600px] text-left text-xs font-mono">
                   <thead>
                     <tr className="text-slate-500 border-b border-slate-800 text-[10px] uppercase">
                       <th className="py-2 px-3">Timestamp</th>
@@ -883,10 +878,10 @@ export default function WebsiteErrorDiagnostics() {
            ========================================================================= */}
         {activeTab === 'checker' && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className={`p-6 sm:p-8 rounded-3xl border backdrop-blur-md max-w-3xl mx-auto space-y-6 ${
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+            className={`p-5 sm:p-8 rounded-3xl border backdrop-blur-md max-w-3xl mx-auto space-y-6 ${
               theme === 'light'
                 ? 'bg-white border-slate-200 shadow-xl'
                 : 'bg-[#0a0f1e] border-cyan-500/30 shadow-2xl'
@@ -972,16 +967,17 @@ export default function WebsiteErrorDiagnostics() {
             <AnimatePresence>
               {auditResult && (
                 <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-5 rounded-2xl bg-slate-950 border border-cyan-500/40 space-y-4 text-xs font-mono"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.2 }}
+                  className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-cyan-500/40 space-y-4 text-xs font-mono"
                 >
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                    <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                    <div className="min-w-0 flex-1">
                       <span className="text-[10px] text-slate-400 uppercase">Target Domain</span>
-                      <div className="text-sm font-bold text-white truncate max-w-xs">{auditResult.url}</div>
+                      <div className="text-sm font-bold text-white break-all">{auditResult.url}</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded bg-red-950 text-red-400 border border-red-500/30 text-[10px] font-bold">
+                    <span className="px-2.5 py-1 rounded bg-red-950 text-red-400 border border-red-500/30 text-[10px] font-bold shrink-0">
                       {auditResult.severity} INCIDENT
                     </span>
                   </div>
@@ -995,15 +991,15 @@ export default function WebsiteErrorDiagnostics() {
                     <span className="text-slate-400 font-bold block mb-1.5">Remediation Roadmap:</span>
                     <ul className="space-y-1 text-slate-300">
                       {auditResult.fixPlan.map((step: string, idx: number) => (
-                        <li key={idx} className="flex items-center space-x-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                        <li key={idx} className="flex items-start space-x-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
                           <span>{step}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-800">
                     <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
                       <span className="text-[10px] text-slate-400 block">Estimated Fix Time</span>
                       <span className="text-xs font-bold text-amber-300">{auditResult.estTime}</span>

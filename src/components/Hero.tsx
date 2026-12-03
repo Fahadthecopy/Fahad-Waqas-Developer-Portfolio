@@ -21,13 +21,12 @@ import {
 import { useTheme } from '../context/ThemeContext';
 
 const typingTexts = [
-  'HTML5 & CSS3',
-  'JavaScript (ES6+)',
-  'Node.js & Express',
-  'PHP & Laravel',
-  'MySQL Databases',
-  'Content Writing',
-  'SEO & Guest Posting'
+  'Web Development',
+  'Complete SEO',
+  'Guest Posting',
+  'Keyword Researching',
+  'SEO Blogging',
+  'Complete AI Solutions'
 ];
 
 export default function Hero() {
@@ -81,43 +80,53 @@ export default function Hero() {
   return (
     <section 
       id="home" 
-      className="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden px-4 sm:px-6 lg:px-8"
+      className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center pt-16 pb-20 overflow-hidden px-4 sm:px-6 lg:px-8"
     >
-      {/* Background radial highlight & particles */}
-      <div className="absolute inset-0 bg-gradient-to-b from-purple-950/20 via-slate-950/40 to-slate-950 pointer-events-none -z-10" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse" />
+      {/* Restrained studio ambient radial backdrop */}
+      <div className="absolute inset-0 bg-gradient-to-b from-sky-950/15 via-[#050811]/75 to-[#050811] pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute top-1/4 left-1/4 w-[380px] h-[380px] bg-sky-500/[0.06] rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute bottom-1/4 right-1/4 w-[380px] h-[380px] bg-indigo-500/[0.06] rounded-full blur-[140px] pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* Studio Location & Discipline Markers */}
+      <div className="absolute top-8 left-8 hidden xl:block font-mono text-[11px] text-slate-400 select-none pointer-events-none">
+        <div className="text-sky-400 font-semibold tracking-wide">Digital Product Design & Engineering</div>
+        <div className="text-slate-500 text-[10px] mt-0.5">High-Performance Web Architecture</div>
+      </div>
+      <div className="absolute top-8 right-8 hidden xl:block font-mono text-[11px] text-slate-400 text-right select-none pointer-events-none">
+        <div className="text-sky-400 font-semibold tracking-wide">Available for Projects</div>
+        <div className="text-slate-500 text-[10px] mt-0.5">Worldwide Remote Collaboration</div>
+      </div>
+
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
         {/* Left Side: Copy and details */}
-        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
+        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5 sm:space-y-6 min-w-0">
           {/* Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-950/50 border border-purple-500/30 text-purple-300 text-xs font-mono shadow-[0_0_15px_rgba(168,85,247,0.15)]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25 }}
+            className="inline-flex items-center space-x-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-sky-300 text-[11px] sm:text-xs font-mono backdrop-blur-md max-w-full"
           >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-spin" />
-            <span>Open for Opportunities & Web Consultations</span>
+            <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            <span className="tracking-wide truncate">Open for Opportunities & Web Consultations</span>
           </motion.div>
 
           {/* Title */}
-          <div className="space-y-2">
+          <div className="space-y-3 w-full">
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-white text-4xl sm:text-5xl md:text-6xl font-bold font-sans tracking-tight leading-none"
+              transition={{ duration: 0.25 }}
+              className="text-white font-display text-3xl min-[375px]:text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1]"
             >
-              Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 drop-shadow-[0_0_20px_rgba(168,85,247,0.3)]">Fahad Waqas</span>
+              Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-300 to-indigo-400">Fahad Waqas</span>
             </motion.h1>
 
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-slate-200 text-lg sm:text-xl md:text-2xl font-semibold tracking-wide max-w-2xl text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400"
+              transition={{ duration: 0.25, delay: 0.05 }}
+              className="font-display text-base min-[375px]:text-lg sm:text-xl md:text-2xl font-semibold tracking-wide max-w-2xl text-slate-300 mx-auto lg:mx-0"
             >
               Build. Optimize. Grow.
             </motion.h2>
@@ -127,55 +136,56 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="h-10 flex items-center text-cyan-400 font-mono text-base sm:text-lg md:text-xl border-b border-cyan-500/30 pb-1"
+            transition={{ duration: 0.25, delay: 0.1 }}
+            className="min-h-[44px] h-auto py-2 px-3 sm:px-4 w-full sm:w-auto max-w-full flex flex-wrap items-center justify-center lg:justify-start bg-[#0b101e]/85 border border-white/[0.1] rounded-xl text-sky-300 font-mono text-xs min-[375px]:text-sm sm:text-base md:text-lg backdrop-blur-md shadow-inner"
           >
-            <span>Solutions for: </span>
-            <span className="ml-2 font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">
+            <span className="text-slate-500 text-xs sm:text-sm mr-1.5 sm:mr-2 font-mono">{'>_'}</span>
+            <span className="text-slate-300 text-xs sm:text-sm">Solutions for: </span>
+            <span className="ml-1.5 sm:ml-2 font-semibold text-sky-300 break-words">
               {currentText}
             </span>
-            <span className="ml-0.5 inline-block w-1.5 h-4.5 bg-cyan-400 animate-pulse" />
+            <span className="ml-1 inline-block w-1.5 h-4 bg-sky-400 rounded-xs shrink-0" />
           </motion.div>
 
           {/* Intro paragraph */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, delay: 0.12 }}
             className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed"
           >
-            <strong className="text-white">Web Development, SEO, Content, Keyword Research & Guest Posting Solutions</strong> for businesses that want to grow online with high reliability and genuine results.
+            <strong className="text-white font-semibold">Web Development, Complete SEO, Guest Posting, Keyword Researching, SEO Blogging & Complete AI</strong> for businesses that want to grow online with clarity and genuine results.
           </motion.p>
 
           {/* Action buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-wrap justify-center lg:justify-start gap-3 w-full max-w-lg"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, delay: 0.15 }}
+            className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3 w-full max-w-xl"
           >
             <button
               onClick={() => handleScrollTo('contact')}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(168,85,247,0.4)] hover:shadow-[0_0_35px_rgba(6,182,212,0.8)] transition-all duration-300 flex items-center space-x-2 group cursor-pointer hover:scale-105"
+              className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm shadow-sm transition-colors duration-200 flex items-center space-x-2 group cursor-pointer"
             >
-              <Briefcase className="w-4 h-4" />
+              <Briefcase className="w-4 h-4 text-slate-950" />
               <span>Start Your Project</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
 
             <button
               onClick={() => handleScrollTo('services')}
-              className="px-6 py-3 rounded-xl bg-purple-950/40 border border-purple-500/40 text-purple-300 font-semibold text-sm hover:text-white hover:border-cyan-400 shadow-lg transition-all duration-300 flex items-center space-x-2 group cursor-pointer hover:scale-105"
+              className="w-full sm:w-auto justify-center px-5 py-3 rounded-xl bg-white/[0.04] border border-white/[0.12] text-slate-200 font-semibold text-sm hover:text-white hover:border-sky-400/35 hover:bg-white/[0.07] transition-colors duration-200 flex items-center space-x-2 cursor-pointer backdrop-blur-md"
             >
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <Sparkles className="w-4 h-4 text-sky-400" />
               <span>Explore Services</span>
             </button>
 
             <button
               onClick={() => handleScrollTo('portfolio')}
-              className="px-6 py-3 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-200 font-semibold text-sm hover:text-white hover:border-purple-500/50 shadow-lg transition-all duration-300 flex items-center space-x-2 group cursor-pointer hover:scale-105"
+              className="w-full sm:w-auto justify-center px-5 py-3 rounded-xl bg-white/[0.03] border border-white/[0.09] text-slate-300 font-semibold text-sm hover:text-white hover:border-white/[0.18] hover:bg-white/[0.06] transition-colors duration-200 flex items-center space-x-2 cursor-pointer backdrop-blur-md"
             >
-              <Layers className="w-4 h-4 text-purple-400" />
+              <Layers className="w-4 h-4 text-indigo-400" />
               <span>View Live Projects</span>
             </button>
           </motion.div>
@@ -184,79 +194,88 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="flex items-center space-x-4 pt-4"
+            transition={{ duration: 0.25, delay: 0.18 }}
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2"
           >
             <a
               href="https://github.com/Fahadthecopy"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-white hover:border-purple-500/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.3)] transition-all duration-300"
+              className="p-2.5 rounded-xl bg-[#0b101e] border border-white/[0.09] text-slate-300 hover:text-sky-300 hover:border-sky-400/45 transition-all duration-200 cursor-pointer"
               title="GitHub Profile (@Fahadthecopy)"
             >
-              <Github className="w-5 h-5" />
+              <Github className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
             <a
               href="https://linkedin.com/in/Fahad-Waqas"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all duration-300"
+              className="p-2.5 rounded-xl bg-[#0b101e] border border-white/[0.09] text-slate-300 hover:text-sky-300 hover:border-sky-400/45 transition-all duration-200 cursor-pointer"
               title="LinkedIn"
             >
-              <Linkedin className="w-5 h-5" />
+              <Linkedin className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
             <a
-              href="https://facebook.com/Fahad-Waqas"
+              href="https://x.com/FahadTheCopyPro#/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-blue-500 hover:border-blue-500/50 transition-all duration-300"
-              title="Facebook"
+              className="p-2.5 rounded-xl bg-[#0b101e] border border-white/[0.09] text-slate-300 hover:text-sky-300 hover:border-sky-400/45 transition-all duration-200 cursor-pointer"
+              title="X (Twitter) (@FahadTheCopyPro)"
             >
-              <Facebook className="w-5 h-5" />
+              <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
             </a>
             <a
-              href="https://instagram.com/Fahad-Waqas"
+              href="https://www.facebook.com/profile.php?id=61555742918454"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-pink-500 hover:border-pink-500/50 transition-all duration-300"
-              title="Instagram"
+              className="p-2.5 rounded-xl bg-[#0b101e] border border-white/[0.09] text-slate-300 hover:text-blue-400 hover:border-blue-400/45 transition-all duration-200 cursor-pointer"
+              title="Facebook Profile"
             >
-              <Instagram className="w-5 h-5" />
+              <Facebook className="w-4 h-4 sm:w-5 sm:h-5" />
+            </a>
+            <a
+              href="https://www.instagram.com/fahadwaqas892/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-xl bg-[#0b101e] border border-white/[0.09] text-slate-300 hover:text-pink-400 hover:border-pink-400/45 transition-all duration-200 cursor-pointer"
+              title="Instagram (@fahadwaqas892)"
+            >
+              <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
             <a
               href="https://wa.me/923000610586"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-green-500 hover:border-green-500/50 hover:shadow-[0_0_15px_rgba(34,197,94,0.3)] transition-all duration-300"
-              title="WhatsApp Chat"
+              className="p-2.5 rounded-xl bg-[#0b101e] border border-emerald-500/25 text-slate-300 hover:text-emerald-400 hover:border-emerald-400/50 transition-all duration-200 cursor-pointer"
+              title="WhatsApp Chat (+92 300 0610586)"
             >
-              <Phone className="w-5 h-5" />
+              <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
           </motion.div>
         </div>
 
-        {/* Right Side: Portrait Image with glowing rotating border & floats */}
+        {/* Right Side: Approved Studio Portrait with Architectural Framing */}
         <div className="lg:col-span-5 flex justify-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.3 }}
-            className="relative"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, delay: 0.1 }}
+            className="relative max-w-full"
           >
-            {/* Background glowing decorations */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 rounded-full blur-2xl opacity-40 animate-pulse pointer-events-none" />
+            {/* Clean architectural precision ring */}
+            <div className="hidden sm:block absolute -inset-4 rounded-full border border-white/[0.07] pointer-events-none" />
+            <div className="hidden sm:block absolute -inset-2 bg-gradient-to-tr from-sky-500/15 via-indigo-500/10 to-transparent rounded-full blur-2xl pointer-events-none" />
             
-            {/* Rotating gradient outer border */}
-            <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full p-1.5 bg-gradient-to-tr from-purple-600 via-cyan-400 to-pink-500 shadow-[0_0_50px_rgba(168,85,247,0.3)] hover:shadow-[0_0_60px_rgba(6,182,212,0.6)] hover:scale-105 transition-all duration-500 group overflow-hidden">
-              {/* Spinning overlay using simple CSS style */}
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-600 opacity-20 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none" />
-              
+            {/* Portrait circular studio frame */}
+            <div className="relative w-56 h-56 min-[375px]:w-64 min-[375px]:h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full p-1.5 bg-gradient-to-tr from-sky-400/65 via-indigo-500/45 to-white/20 shadow-xl group overflow-hidden mx-auto">
               {/* The image itself */}
-              <div className="w-full h-full rounded-full bg-slate-950 overflow-hidden relative border-4 border-slate-950">
+              <div className="w-full h-full rounded-full bg-[#050811] overflow-hidden relative border-[3px] border-[#050811]">
                 <img
                   src={currentPortraitUrl}
                   alt="Muhammad Fahad Waqas Portrait"
-                  className="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-700"
+                  className="w-full h-full object-cover object-center transition-opacity duration-200 group-hover:opacity-95"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -265,31 +284,24 @@ export default function Hero() {
               <button
                 onClick={() => setIsBackgroundModalOpen(true)}
                 title="Change Photo & App Background"
-                className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/50 text-cyan-300 text-[11px] font-mono font-semibold flex items-center space-x-1 shadow-lg cursor-pointer opacity-90 hover:opacity-100 hover:scale-105 transition-all"
+                className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#0b101e]/92 hover:bg-[#11182d] border border-white/[0.16] hover:border-sky-400/35 text-sky-300 text-[10px] sm:text-[11px] font-mono font-medium flex items-center space-x-1.5 shadow-md cursor-pointer transition-colors duration-200 backdrop-blur-md whitespace-nowrap"
               >
-                <Palette className="w-3 h-3 text-purple-400" />
+                <Palette className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400" />
                 <span>Change BG</span>
               </button>
             </div>
 
-            {/* floating badges */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-              className="absolute -top-4 -right-4 px-3.5 py-1.5 rounded-2xl bg-slate-900/90 border border-cyan-500/40 backdrop-blur-md shadow-lg flex items-center space-x-1.5 font-mono text-xs text-cyan-400"
-            >
-              <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-              <span>Full-Stack Engineer</span>
-            </motion.div>
+            {/* Subtle credential badge 1 - Top Right */}
+            <div className="absolute -top-2 right-0 sm:-top-3 sm:-right-3 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-[#0b101e]/95 border border-white/[0.12] backdrop-blur-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 font-mono text-[10px] sm:text-xs text-slate-200">
+              <div className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
+              <span className="font-semibold tracking-wide whitespace-nowrap">Full-Stack Engineer</span>
+            </div>
 
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: 1 }}
-              className="absolute -bottom-4 -left-4 px-3.5 py-1.5 rounded-2xl bg-slate-900/90 border border-purple-500/40 backdrop-blur-md shadow-lg flex items-center space-x-1.5 font-mono text-xs text-purple-400"
-            >
-              <div className="w-2 h-2 rounded-full bg-purple-500 animate-ping" />
-              <span>Laravel Expert</span>
-            </motion.div>
+            {/* Subtle credential badge 2 - Bottom Left */}
+            <div className="absolute -bottom-2 left-0 sm:-bottom-3 sm:-left-3 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-[#0b101e]/95 border border-white/[0.12] backdrop-blur-xl shadow-lg flex items-center space-x-1.5 sm:space-x-2 font-mono text-[10px] sm:text-xs text-slate-200">
+              <div className="w-2 h-2 rounded-full bg-indigo-400 shrink-0" />
+              <span className="font-semibold tracking-wide whitespace-nowrap">Laravel Expert</span>
+            </div>
           </motion.div>
         </div>
       </div>

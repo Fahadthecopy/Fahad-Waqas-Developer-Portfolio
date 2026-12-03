@@ -406,41 +406,38 @@ export default function PricingPlans() {
     <section 
       id="pricing" 
       ref={containerRef}
-      className="py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-950/40"
+      className="py-16 sm:py-24 relative overflow-x-clip px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
-      {/* Background glow flares */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gradient-to-br from-purple-600/10 via-cyan-500/10 to-transparent rounded-full blur-[160px] pointer-events-none" />
-
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Section Heading */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 text-xs font-mono mb-3">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-sky-400 text-xs font-mono mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Official Transparent Pricing & Packages</span>
           </div>
-          <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            Professional Services at <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">Affordable Prices</span>
+          <h2 className="font-display text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
+            Professional Services at <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Affordable Prices</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base max-w-3xl mx-auto mt-4 leading-relaxed">
             Modern, tailored website development, professional blogging portals, data-driven SEO & keyword research, complete digital marketing, and affordable AI posts & reels creation.
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-sky-400 to-indigo-500 mx-auto mt-5 rounded-full" />
         </div>
 
         {/* Highlight Callout: Existing Website Customization & Code Cleanup */}
-        <div className="mb-12 p-6 rounded-3xl bg-gradient-to-r from-slate-900/90 via-purple-950/30 to-slate-900/90 border border-purple-500/40 backdrop-blur-md relative overflow-hidden">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-start space-x-4">
-              <div className="p-3.5 rounded-2xl bg-purple-900/50 border border-purple-500/30 text-cyan-400 shrink-0">
-                <Wrench className="w-6 h-6" />
+        <div className="mb-12 p-5 sm:p-7 rounded-3xl bg-[#0b101e]/95 border border-white/[0.08] backdrop-blur-xl relative overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.4)]">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative z-10">
+            <div className="flex flex-col sm:flex-row items-start gap-4">
+              <div className="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-400/25 text-sky-300 shrink-0">
+                <Wrench className="w-6 h-6 text-sky-400" />
               </div>
               <div>
-                <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 text-[11px] font-mono mb-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-cyan-400" />
+                <div className="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-[11px] font-mono mb-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" />
                   <span>Customization & Cleanup Guarantee</span>
                 </div>
-                <h3 className="text-white text-lg sm:text-xl font-bold">
+                <h3 className="font-display text-white text-lg sm:text-xl font-bold">
                   Already Have an Existing Website or Codebase?
                 </h3>
                 <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
@@ -449,12 +446,12 @@ export default function PricingPlans() {
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 shrink-0">
+            <div className="flex items-center space-x-3 shrink-0 w-full md:w-auto">
               <a
                 href={generateWhatsAppOrderLink('Existing Website Customization & Cleanup', 'Custom Quote', 'I have an existing website and need unwanted features removed and code customized.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white text-xs font-bold shadow-lg shadow-purple-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+                className="w-full md:w-auto justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:brightness-105 text-slate-950 text-xs font-bold flex items-center space-x-2 transition-all duration-200 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Customize My Existing Code</span>
@@ -464,7 +461,7 @@ export default function PricingPlans() {
         </div>
 
         {/* Currency & Service Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/[0.08]">
           {/* Service Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">
             {[
@@ -481,12 +478,12 @@ export default function PricingPlans() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as ServiceCategory)}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                     isActive
-                      ? 'bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-md shadow-purple-600/30'
+                      ? 'bg-sky-500/15 text-white border-sky-400/60 shadow-sm'
                       : tab.highlight
-                      ? 'bg-purple-950/40 text-purple-300 border border-purple-500/30 hover:bg-purple-900/40'
-                      : 'bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700'
+                      ? 'bg-sky-500/10 text-sky-300 border-sky-400/30 hover:bg-sky-500/15'
+                      : 'bg-[#0b101e]/80 text-slate-400 hover:text-white border-white/[0.08] hover:border-white/[0.16]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -497,7 +494,7 @@ export default function PricingPlans() {
           </div>
 
           {/* Currency Toggle */}
-          <div className="flex items-center bg-slate-900/80 border border-slate-800 rounded-xl p-1 text-xs">
+          <div className="flex items-center bg-[#0b101e] border border-white/[0.08] rounded-xl p-1 text-xs">
             <span className="text-slate-400 text-[11px] font-mono px-2">Currency:</span>
             <button
               onClick={() => setCurrency('PKR')}
@@ -513,7 +510,7 @@ export default function PricingPlans() {
               onClick={() => setCurrency('USD')}
               className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                 currency === 'USD'
-                  ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                  ? 'bg-sky-400 text-slate-950 shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -527,66 +524,69 @@ export default function PricingPlans() {
           <div className="mb-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
-                <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-blue-950/60 border border-blue-500/40 text-blue-300 text-xs font-mono mb-2">
+                <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-blue-300 text-xs font-mono mb-2">
                   <Globe className="w-3.5 h-3.5 text-blue-400" />
                   <span>Professional Website Development</span>
                 </div>
-                <h3 className="text-white text-2xl font-bold tracking-tight">
+                <h3 className="font-display text-white text-2xl font-bold tracking-tight">
                   Website Development Packages
                 </h3>
                 <p className="text-slate-400 text-xs sm:text-sm mt-1">
                   Tailored to your business needs, with custom features and unwanted code removed.
                 </p>
               </div>
-              <div className="text-xs text-slate-400 bg-slate-900/60 px-3 py-1.5 rounded-xl border border-slate-800">
+              <div className="text-xs text-slate-400 bg-[#0b101e] px-3 py-1.5 rounded-xl border border-white/[0.08]">
                 ⚡ All websites include mobile responsiveness & live deployment
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {websitePackages.map((pkg, idx) => (
+              {websitePackages.map((pkg) => (
                 <motion.div
                   key={pkg.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className={`rounded-3xl p-6 flex flex-col justify-between relative transition-all duration-300 ${
+                  initial={{ opacity: 0 }}
+                  animate={isInView ? { opacity: 1 } : {}}
+                  transition={{ duration: 0.25 }}
+                  className={`rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative transition-colors duration-200 backdrop-blur-xl overflow-hidden ${
                     pkg.popular
-                      ? 'bg-gradient-to-b from-purple-950/50 via-slate-900/90 to-slate-950 border-2 border-cyan-400 shadow-[0_0_25px_rgba(6,182,212,0.2)] scale-102 z-10'
-                      : 'bg-slate-900/50 border border-slate-800 hover:border-purple-500/40 hover:bg-slate-900/80'
+                      ? 'bg-[#0e1529]/95 border border-sky-400/60 ring-1 ring-sky-400/20 shadow-[0_16px_40px_rgba(0,0,0,0.45)] z-10'
+                      : 'bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/35 hover:bg-[#10172b]'
                   }`}
                 >
+                  {/* Top Specular Accent */}
+                  <div className={`absolute top-0 left-0 right-0 h-[2px] ${pkg.popular ? 'bg-gradient-to-r from-sky-400 to-indigo-500' : 'bg-gradient-to-r from-transparent via-white/15 to-transparent'}`} />
+
                   {pkg.badge && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-[10px] font-bold tracking-wide uppercase shadow-md flex items-center space-x-1">
-                      <Zap className="w-3 h-3" />
+                    <div className="inline-flex w-fit mb-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-bold tracking-wide uppercase items-center space-x-1">
+                      <Zap className="w-3 h-3 text-slate-950 fill-slate-950" />
                       <span>{pkg.badge}</span>
                     </div>
                   )}
 
                   <div>
-                    <h4 className="text-white text-lg font-bold tracking-tight mb-1">
+                    <h4 className="font-display text-white text-lg font-bold tracking-tight mb-1">
                       {pkg.name}
                     </h4>
                     {pkg.tagline && (
-                      <p className="text-[11px] text-cyan-400 font-mono mb-3">
+                      <p className="text-[11px] text-sky-400 font-mono mb-3 font-medium">
                         {pkg.tagline}
                       </p>
                     )}
-                    <p className="text-slate-400 text-xs leading-relaxed mb-4 min-h-[48px]">
+                    <p className="text-slate-300 text-xs leading-relaxed mb-4 min-h-[48px]">
                       {pkg.description}
                     </p>
 
                     {/* Price Card */}
-                    <div className="mb-5 p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80">
-                      <div className="text-2xl font-extrabold text-white tracking-tight">
+                    <div className="mb-5 p-3.5 rounded-2xl bg-[#050811]/90 border border-white/[0.08]">
+                      <div className="font-display text-2xl font-extrabold text-white tracking-tight tabular-nums">
                         {currency === 'PKR' ? pkg.priceDisplay : pkg.usdPriceDisplay}
                       </div>
-                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
-                        <span className="flex items-center">
-                          <Clock className="w-3 h-3 text-cyan-400 mr-1" />
+                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/[0.06] text-[11px] text-slate-400 font-mono">
+                        <span className="flex items-center text-sky-300">
+                          <Clock className="w-3 h-3 text-sky-400 mr-1" />
                           {pkg.delivery}
                         </span>
-                        <span className="text-emerald-400 font-mono font-semibold">
+                        <span className="text-emerald-400 font-semibold">
                           Live Ready
                         </span>
                       </div>
@@ -599,26 +599,26 @@ export default function PricingPlans() {
                       </span>
                       {pkg.features.map((feat, fIdx) => (
                         <div key={fIdx} className="text-xs text-slate-300 flex items-start">
-                          <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 mt-0.5 shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-sky-400 mr-2 mt-0.5 shrink-0" />
                           <span>{feat}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/60 space-y-2">
+                  <div className="pt-4 border-t border-white/[0.06] space-y-2">
                     <a
                       href={generateWhatsAppOrderLink(pkg.name, currency === 'PKR' ? pkg.priceDisplay : pkg.usdPriceDisplay, pkg.description)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:brightness-110 text-slate-950 font-bold text-xs transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
                     >
                       <span>Order on WhatsApp</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
                     </a>
                     <button
                       onClick={() => handleScrollToContact(pkg.name)}
-                      className="w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                      className="w-full py-2 rounded-xl bg-[#050811] hover:bg-white/[0.06] border border-white/[0.08] hover:border-sky-400/40 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer"
                     >
                       Inquire via Contact Form
                     </button>
@@ -634,66 +634,69 @@ export default function PricingPlans() {
           <div className="mb-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
-                <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-purple-950/60 border border-purple-500/40 text-purple-300 text-xs font-mono mb-2">
-                  <PenTool className="w-3.5 h-3.5 text-purple-400" />
+                <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-mono mb-2">
+                  <PenTool className="w-3.5 h-3.5 text-indigo-400" />
                   <span>Professional Blogging Websites</span>
                 </div>
-                <h3 className="text-white text-2xl font-bold tracking-tight">
+                <h3 className="font-display text-white text-2xl font-bold tracking-tight">
                   Blogging Website Packages
                 </h3>
                 <p className="text-slate-400 text-xs sm:text-sm mt-1">
                   Created according to your requirements, with headings, images, links, and essential blogging features.
                 </p>
               </div>
-              <div className="text-xs text-slate-400 bg-slate-900/60 px-3 py-1.5 rounded-xl border border-slate-800">
+              <div className="text-xs text-slate-400 bg-[#0b101e] px-3 py-1.5 rounded-xl border border-white/[0.08]">
                 ✨ Custom categories, reading layouts, and clutter-free publishing
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {bloggingPackages.map((pkg, idx) => (
+              {bloggingPackages.map((pkg) => (
                 <motion.div
                   key={pkg.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className={`rounded-3xl p-7 flex flex-col justify-between relative transition-all duration-300 ${
+                  initial={{ opacity: 0 }}
+                  animate={isInView ? { opacity: 1 } : {}}
+                  transition={{ duration: 0.25 }}
+                  className={`rounded-3xl p-5 sm:p-7 flex flex-col justify-between relative transition-colors duration-200 backdrop-blur-xl overflow-hidden ${
                     pkg.popular
-                      ? 'bg-gradient-to-b from-purple-950/50 via-slate-900/90 to-slate-950 border-2 border-cyan-400 shadow-[0_0_25px_rgba(6,182,212,0.2)] scale-102 z-10'
-                      : 'bg-slate-900/50 border border-slate-800 hover:border-purple-500/40 hover:bg-slate-900/80'
+                      ? 'bg-[#0e1529]/95 border border-sky-400/60 ring-1 ring-sky-400/20 shadow-[0_16px_40px_rgba(0,0,0,0.45)] z-10'
+                      : 'bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/35 hover:bg-[#10172b]'
                   }`}
                 >
+                  {/* Top Specular Accent */}
+                  <div className={`absolute top-0 left-0 right-0 h-[2px] ${pkg.popular ? 'bg-gradient-to-r from-sky-400 to-indigo-500' : 'bg-gradient-to-r from-transparent via-white/15 to-transparent'}`} />
+
                   {pkg.badge && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-[10px] font-bold tracking-wide uppercase shadow-md flex items-center space-x-1">
-                      <Zap className="w-3 h-3" />
+                    <div className="inline-flex w-fit mb-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-bold tracking-wide uppercase items-center space-x-1">
+                      <Zap className="w-3 h-3 text-slate-950 fill-slate-950" />
                       <span>{pkg.badge}</span>
                     </div>
                   )}
 
                   <div>
-                    <h4 className="text-white text-xl font-bold tracking-tight mb-1">
+                    <h4 className="font-display text-white text-xl font-bold tracking-tight mb-1">
                       {pkg.name}
                     </h4>
                     {pkg.tagline && (
-                      <p className="text-[11px] text-cyan-400 font-mono mb-3">
+                      <p className="text-[11px] text-sky-400 font-mono mb-3 font-medium">
                         {pkg.tagline}
                       </p>
                     )}
-                    <p className="text-slate-400 text-xs leading-relaxed mb-5 min-h-[40px]">
+                    <p className="text-slate-300 text-xs leading-relaxed mb-5 min-h-[40px]">
                       {pkg.description}
                     </p>
 
                     {/* Price */}
-                    <div className="mb-6 p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80">
-                      <div className="text-3xl font-extrabold text-white tracking-tight">
+                    <div className="mb-6 p-4 rounded-2xl bg-[#050811]/90 border border-white/[0.08]">
+                      <div className="font-display text-3xl font-extrabold text-white tracking-tight tabular-nums">
                         {currency === 'PKR' ? pkg.priceDisplay : pkg.usdPriceDisplay}
                       </div>
-                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
-                        <span className="flex items-center">
-                          <Clock className="w-3 h-3 text-cyan-400 mr-1" />
+                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/[0.06] text-[11px] text-slate-400 font-mono">
+                        <span className="flex items-center text-sky-300">
+                          <Clock className="w-3 h-3 text-sky-400 mr-1" />
                           {pkg.delivery}
                         </span>
-                        <span className="text-purple-400 font-mono">
+                        <span className="text-sky-400 font-semibold font-mono">
                           Ready for Content
                         </span>
                       </div>
@@ -706,26 +709,26 @@ export default function PricingPlans() {
                       </span>
                       {pkg.features.map((feat, fIdx) => (
                         <div key={fIdx} className="text-xs text-slate-300 flex items-start">
-                          <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 mt-0.5 shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-sky-400 mr-2 mt-0.5 shrink-0" />
                           <span>{feat}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/60 space-y-2">
+                  <div className="pt-4 border-t border-white/[0.06] space-y-2">
                     <a
                       href={generateWhatsAppOrderLink(pkg.name, currency === 'PKR' ? pkg.priceDisplay : pkg.usdPriceDisplay, pkg.description)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:brightness-110 text-slate-950 font-bold text-xs transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
                     >
                       <span>Order Blog Setup</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
                     </a>
                     <button
                       onClick={() => handleScrollToContact(pkg.name)}
-                      className="w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                      className="w-full py-2 rounded-xl bg-[#050811] hover:bg-white/[0.06] border border-white/[0.08] hover:border-sky-400/40 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer"
                     >
                       Request Customization
                     </button>
@@ -741,66 +744,69 @@ export default function PricingPlans() {
           <div className="mb-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
-                <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-2">
-                  <Search className="w-3.5 h-3.5 text-cyan-400" />
+                <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-mono mb-2">
+                  <Search className="w-3.5 h-3.5 text-sky-400" />
                   <span>Google Ranking & Organic Traffic</span>
                 </div>
-                <h3 className="text-white text-2xl font-bold tracking-tight">
+                <h3 className="font-display text-white text-2xl font-bold tracking-tight">
                   SEO & Keyword Research Services
                 </h3>
                 <p className="text-slate-400 text-xs sm:text-sm mt-1">
                   Rank your website higher on Google and attract more organic traffic with niche-specific research.
                 </p>
               </div>
-              <div className="text-xs text-slate-400 bg-slate-900/60 px-3 py-1.5 rounded-xl border border-slate-800">
+              <div className="text-xs text-slate-400 bg-[#0b101e] px-3 py-1.5 rounded-xl border border-white/[0.08]">
                 📊 Data-driven SEO strategies & niche research
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              {seoPackages.map((pkg, idx) => (
+              {seoPackages.map((pkg) => (
                 <motion.div
                   key={pkg.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className={`rounded-3xl p-7 flex flex-col justify-between relative transition-all duration-300 ${
+                  initial={{ opacity: 0 }}
+                  animate={isInView ? { opacity: 1 } : {}}
+                  transition={{ duration: 0.25 }}
+                  className={`rounded-3xl p-5 sm:p-7 flex flex-col justify-between relative transition-colors duration-200 backdrop-blur-xl overflow-hidden ${
                     pkg.popular
-                      ? 'bg-gradient-to-b from-cyan-950/40 via-slate-900/90 to-slate-950 border-2 border-cyan-400 shadow-[0_0_25px_rgba(6,182,212,0.2)] scale-102 z-10'
-                      : 'bg-slate-900/50 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-900/80'
+                      ? 'bg-[#0e1529]/95 border border-sky-400/60 ring-1 ring-sky-400/20 shadow-[0_16px_40px_rgba(0,0,0,0.45)] z-10'
+                      : 'bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/35 hover:bg-[#10172b]'
                   }`}
                 >
+                  {/* Top Specular Accent */}
+                  <div className={`absolute top-0 left-0 right-0 h-[2px] ${pkg.popular ? 'bg-gradient-to-r from-sky-400 to-indigo-500' : 'bg-gradient-to-r from-transparent via-white/15 to-transparent'}`} />
+
                   {pkg.badge && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-[10px] font-bold tracking-wide uppercase shadow-md flex items-center space-x-1">
-                      <Zap className="w-3 h-3" />
+                    <div className="inline-flex w-fit mb-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-bold tracking-wide uppercase items-center space-x-1">
+                      <Zap className="w-3 h-3 text-slate-950 fill-slate-950" />
                       <span>{pkg.badge}</span>
                     </div>
                   )}
 
                   <div>
-                    <h4 className="text-white text-xl font-bold tracking-tight mb-1">
+                    <h4 className="font-display text-white text-xl font-bold tracking-tight mb-1">
                       {pkg.name}
                     </h4>
                     {pkg.tagline && (
-                      <p className="text-[11px] text-cyan-400 font-mono mb-3">
+                      <p className="text-[11px] text-sky-400 font-mono mb-3 font-medium">
                         {pkg.tagline}
                       </p>
                     )}
-                    <p className="text-slate-400 text-xs leading-relaxed mb-5 min-h-[40px]">
+                    <p className="text-slate-300 text-xs leading-relaxed mb-5 min-h-[40px]">
                       {pkg.description}
                     </p>
 
                     {/* Price */}
-                    <div className="mb-6 p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80">
-                      <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    <div className="mb-6 p-4 rounded-2xl bg-[#050811]/90 border border-white/[0.08]">
+                      <div className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums">
                         {currency === 'PKR' ? pkg.priceDisplay : pkg.usdPriceDisplay}
                       </div>
-                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
-                        <span className="flex items-center">
-                          <Clock className="w-3 h-3 text-cyan-400 mr-1" />
+                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/[0.06] text-[11px] text-slate-400 font-mono">
+                        <span className="flex items-center text-sky-300">
+                          <Clock className="w-3 h-3 text-sky-400 mr-1" />
                           {pkg.delivery}
                         </span>
-                        <span className="text-cyan-400 font-mono">
+                        <span className="text-sky-400 font-semibold font-mono">
                           Targeted Niche
                         </span>
                       </div>
@@ -813,26 +819,26 @@ export default function PricingPlans() {
                       </span>
                       {pkg.features.map((feat, fIdx) => (
                         <div key={fIdx} className="text-xs text-slate-300 flex items-start">
-                          <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 mt-0.5 shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-sky-400 mr-2 mt-0.5 shrink-0" />
                           <span>{feat}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/60 space-y-2">
+                  <div className="pt-4 border-t border-white/[0.06] space-y-2">
                     <a
                       href={generateWhatsAppOrderLink(pkg.name, currency === 'PKR' ? pkg.priceDisplay : pkg.usdPriceDisplay, pkg.description)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:brightness-110 text-slate-950 font-bold text-xs transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
                     >
                       <span>Order SEO Plan</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
                     </a>
                     <button
                       onClick={() => handleScrollToContact(pkg.name)}
-                      className="w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                      className="w-full py-2 rounded-xl bg-[#050811] hover:bg-white/[0.06] border border-white/[0.08] hover:border-sky-400/40 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer"
                     >
                       Get Niche Quote
                     </button>
@@ -842,15 +848,15 @@ export default function PricingPlans() {
             </div>
 
             {/* SEO Trust Guarantees and Disclaimer */}
-            <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#0b101e]/80 border border-white/[0.08] text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-4 text-slate-300">
                 <span className="flex items-center text-emerald-400">
                   <CheckCircle2 className="w-4 h-4 mr-1.5" /> Data-driven SEO strategies
                 </span>
-                <span className="flex items-center text-cyan-400">
+                <span className="flex items-center text-sky-400">
                   <CheckCircle2 className="w-4 h-4 mr-1.5" /> Research based on your niche
                 </span>
-                <span className="flex items-center text-purple-400">
+                <span className="flex items-center text-indigo-400">
                   <CheckCircle2 className="w-4 h-4 mr-1.5" /> Customized for your website
                 </span>
                 <span className="flex items-center text-pink-400">
@@ -868,11 +874,11 @@ export default function PricingPlans() {
         {(activeTab === 'all' || activeTab === 'marketing') && (
           <div className="mb-20">
             <div className="text-center mb-10">
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-mono mb-2">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs font-mono mb-2">
                 <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
                 <span>End-to-End Growth Engine</span>
               </div>
-              <h3 className="text-white text-2xl sm:text-3xl font-bold tracking-tight">
+              <h3 className="font-display text-white text-2xl sm:text-3xl font-bold tracking-tight">
                 Complete SEO & Digital Marketing Services
               </h3>
               <p className="text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto mt-2">
@@ -886,21 +892,21 @@ export default function PricingPlans() {
                 return (
                   <motion.div
                     key={pIdx}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.4, delay: pIdx * 0.05 }}
-                    className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-purple-500/40 hover:bg-slate-900/70 transition-all flex flex-col justify-between group"
+                    initial={{ opacity: 0 }}
+                    animate={isInView ? { opacity: 1 } : {}}
+                    transition={{ duration: 0.2 }}
+                    className="p-5 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/35 hover:bg-[#10172b] transition-colors duration-200 flex flex-col justify-between group"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <div className={`p-2.5 rounded-xl border ${pillar.bg} ${pillar.color}`}>
                           <Icon className="w-5 h-5" />
                         </div>
-                        <span className="font-mono text-xs font-bold text-slate-500">
+                        <span className="font-mono tabular-nums text-xs font-bold text-slate-500">
                           {pillar.step}
                         </span>
                       </div>
-                      <h4 className="text-white text-base font-bold group-hover:text-cyan-400 transition-colors">
+                      <h4 className="font-display text-white text-base font-bold group-hover:text-sky-300 transition-colors">
                         {pillar.title}
                       </h4>
                       <p className="text-slate-400 text-xs mt-2 leading-relaxed">
@@ -908,12 +914,12 @@ export default function PricingPlans() {
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-800/60">
+                    <div className="mt-4 pt-3 border-t border-white/[0.06]">
                       <a
                         href={generateWhatsAppOrderLink(pillar.title, 'Custom Quote', pillar.desc)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-semibold text-cyan-400 hover:text-white flex items-center space-x-1 transition-colors"
+                        className="text-xs font-semibold text-sky-400 hover:text-white flex items-center space-x-1 transition-colors"
                       >
                         <span>Inquire on WhatsApp</span>
                         <ArrowRight className="w-3 h-3" />
@@ -924,22 +930,22 @@ export default function PricingPlans() {
               })}
 
               {/* Final Custom Package Card */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-950/60 via-slate-900 to-cyan-950/40 border border-purple-500/40 flex flex-col justify-between">
+              <div className="p-6 rounded-2xl bg-[#0e1529]/95 border border-indigo-400/35 flex flex-col justify-between">
                 <div>
-                  <div className="p-2.5 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300 w-fit mb-3">
+                  <div className="p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 w-fit mb-3">
                     <Sparkles className="w-5 h-5" />
                   </div>
-                  <h4 className="text-white text-base font-bold">
+                  <h4 className="font-display text-white text-base font-bold">
                     Customized Marketing Packages
                   </h4>
                   <p className="text-slate-300 text-xs mt-2 leading-relaxed">
                     Need a tailored combination of SEO, backlinks, and social media marketing? We build a bespoke monthly roadmap for your brand.
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-purple-500/30">
+                <div className="mt-4 pt-3 border-t border-white/[0.08]">
                   <button
                     onClick={() => handleScrollToContact('Complete Digital Marketing')}
-                    className="w-full py-2.5 rounded-xl bg-white text-slate-950 hover:bg-cyan-400 font-bold text-xs transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-white text-slate-950 hover:bg-sky-300 font-bold text-xs transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
                   >
                     <span>Request Custom Strategy</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -957,16 +963,16 @@ export default function PricingPlans() {
         {/* 5. SECTION: AI POST & AI REELS CREATION SERVICES (WITH INTERACTIVE CALCULATOR) */}
         {(activeTab === 'all' || activeTab === 'ai-content') && (
           <div className="mb-16">
-            <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-slate-900/90 via-slate-900/70 to-slate-950 border-2 border-cyan-500/40 backdrop-blur-xl relative overflow-hidden shadow-2xl shadow-cyan-950/30">
+            <div className="p-5 sm:p-8 md:p-10 rounded-3xl bg-[#0b101e]/95 border border-white/[0.1] backdrop-blur-xl relative overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
               
               {/* Header */}
               <div className="text-center max-w-3xl mx-auto mb-10">
-                <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 text-xs font-mono mb-3">
-                  <Bot className="w-4 h-4 text-cyan-400 animate-pulse" />
+                <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-mono mb-3">
+                  <Bot className="w-4 h-4 text-sky-400" />
                   <span>AI POST & AI REELS CREATION SERVICES</span>
                 </div>
-                <h3 className="text-white text-3xl sm:text-4xl font-extrabold tracking-tight">
-                  Bring Your Brand to Life with <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">AI-Powered Creativity</span>
+                <h3 className="font-display text-white text-2xl sm:text-4xl font-extrabold tracking-tight">
+                  Bring Your Brand to Life with <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">AI-Powered Creativity</span>
                 </h3>
                 <p className="text-slate-300 text-sm mt-3 leading-relaxed">
                   Want professional AI content for your business at affordable prices? We create creative AI posts and engaging AI reels to help your brand stand out on social media!
@@ -974,17 +980,17 @@ export default function PricingPlans() {
 
                 {/* Main Price Highlights */}
                 <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
-                  <div className="px-5 py-2.5 rounded-2xl bg-purple-950/70 border border-purple-500/40 text-white flex items-center space-x-2 shadow-lg">
-                    <ImageIcon className="w-5 h-5 text-purple-400" />
-                    <span className="text-xs text-purple-200">AI Post Creation:</span>
-                    <span className="font-extrabold text-white text-base">PKR 100</span>
+                  <div className="px-5 py-2.5 rounded-2xl bg-[#050811] border border-indigo-400/30 text-white flex items-center space-x-2">
+                    <ImageIcon className="w-5 h-5 text-indigo-400" />
+                    <span className="text-xs text-slate-300">AI Post Creation:</span>
+                    <span className="font-extrabold text-white text-base tabular-nums">PKR 100</span>
                     <span className="text-[11px] text-slate-400">/ post</span>
                   </div>
 
-                  <div className="px-5 py-2.5 rounded-2xl bg-cyan-950/70 border border-cyan-500/40 text-white flex items-center space-x-2 shadow-lg">
-                    <Film className="w-5 h-5 text-cyan-400" />
-                    <span className="text-xs text-cyan-200">AI Reels Creation:</span>
-                    <span className="font-extrabold text-white text-base">PKR 150</span>
+                  <div className="px-5 py-2.5 rounded-2xl bg-[#050811] border border-sky-400/30 text-white flex items-center space-x-2">
+                    <Film className="w-5 h-5 text-sky-400" />
+                    <span className="text-xs text-slate-300">AI Reels Creation:</span>
+                    <span className="font-extrabold text-white text-base tabular-nums">PKR 150</span>
                     <span className="text-[11px] text-slate-400">/ reel</span>
                   </div>
                 </div>
@@ -1002,13 +1008,13 @@ export default function PricingPlans() {
                       <button
                         key={plat}
                         onClick={() => togglePlatform(plat)}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-2 ${
+                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-2 border ${
                           isSelected
-                            ? 'bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-md'
-                            : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                            ? 'bg-sky-500/15 border-sky-400/60 text-white'
+                            : 'bg-[#050811] border-white/[0.08] text-slate-400 hover:text-white'
                         }`}
                       >
-                        <CheckCircle2 className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-slate-600'}`} />
+                        <CheckCircle2 className={`w-3.5 h-3.5 ${isSelected ? 'text-sky-400' : 'text-slate-600'}`} />
                         <span>{plat}</span>
                       </button>
                     );
@@ -1019,66 +1025,66 @@ export default function PricingPlans() {
               {/* Features comparison */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                 {/* AI Posts Card */}
-                <div className="p-6 rounded-2xl bg-slate-950/80 border border-purple-500/30">
+                <div className="p-6 rounded-2xl bg-[#050811]/90 border border-white/[0.08]">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-2.5">
-                      <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400">
+                      <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-400">
                         <ImageIcon className="w-5 h-5" />
                       </div>
-                      <h4 className="text-white text-lg font-bold">🎨 AI Post Creation</h4>
+                      <h4 className="font-display text-white text-lg font-bold">🎨 AI Post Creation</h4>
                     </div>
-                    <span className="text-xs font-bold font-mono text-purple-300 bg-purple-950 px-2.5 py-1 rounded-lg border border-purple-500/40">
+                    <span className="text-xs font-bold font-mono tabular-nums text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-400/25">
                       PKR 100 / post
                     </span>
                   </div>
                   <ul className="space-y-2 text-xs text-slate-300 mt-4">
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       AI-generated high-resolution images
                     </li>
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       Professional promotional & marketing designs
                     </li>
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       Product showcases and business announcement posts
                     </li>
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       Creative social media graphics tailored for your niche
                     </li>
                   </ul>
                 </div>
 
                 {/* AI Reels Card */}
-                <div className="p-6 rounded-2xl bg-slate-950/80 border border-cyan-500/30">
+                <div className="p-6 rounded-2xl bg-[#050811]/90 border border-white/[0.08]">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-2.5">
-                      <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400">
+                      <div className="p-2 rounded-xl bg-sky-500/15 text-sky-400">
                         <Film className="w-5 h-5" />
                       </div>
-                      <h4 className="text-white text-lg font-bold">🎬 AI Reels Creation</h4>
+                      <h4 className="font-display text-white text-lg font-bold">🎬 AI Reels Creation</h4>
                     </div>
-                    <span className="text-xs font-bold font-mono text-cyan-300 bg-cyan-950 px-2.5 py-1 rounded-lg border border-cyan-500/40">
+                    <span className="text-xs font-bold font-mono tabular-nums text-sky-300 bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-400/25">
                       PKR 150 / reel
                     </span>
                   </div>
                   <ul className="space-y-2 text-xs text-slate-300 mt-4">
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       AI-generated dynamic video reels
                     </li>
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       Creative promotional videos with voiceover/music sync
                     </li>
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       Product showcase reels with attention-grabbing hooks
                     </li>
                     <li className="flex items-center">
-                      <Check className="w-3.5 h-3.5 text-cyan-400 mr-2 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-sky-400 mr-2 shrink-0" />
                       Engaging vertical short-form content for TikTok & Reels
                     </li>
                   </ul>
@@ -1086,18 +1092,18 @@ export default function PricingPlans() {
               </div>
 
               {/* Interactive AI Order Calculator */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-slate-950 border border-slate-800">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-4 border-b border-slate-800 gap-2">
+              <div className="p-4 sm:p-8 rounded-3xl bg-[#050811] border border-white/[0.08]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-4 border-b border-white/[0.06] gap-2">
                   <div>
-                    <h4 className="text-white text-lg font-bold flex items-center space-x-2">
-                      <SlidersHorizontal className="w-4 h-4 text-cyan-400" />
+                    <h4 className="font-display text-white text-lg font-bold flex items-center space-x-2">
+                      <SlidersHorizontal className="w-4 h-4 text-sky-400" />
                       <span>Interactive AI Content Cost Calculator</span>
                     </h4>
                     <p className="text-slate-400 text-xs mt-0.5">
                       Adjust your desired quantities to see your instant total estimate
                     </p>
                   </div>
-                  <div className="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">
+                  <div className="text-xs font-mono text-slate-400 bg-[#0b101e] px-3 py-1 rounded-lg border border-white/[0.08]">
                     Your Ideas, Our Creativity! 🚀
                   </div>
                 </div>
@@ -1105,12 +1111,12 @@ export default function PricingPlans() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                   {/* Post Quantity Slider */}
                   <div>
-                    <div className="flex justify-between items-center mb-2">
+                    <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                       <label className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
-                        <ImageIcon className="w-4 h-4 text-purple-400" />
+                        <ImageIcon className="w-4 h-4 text-indigo-400" />
                         <span>Number of AI Posts (PKR 100 each):</span>
                       </label>
-                      <span className="font-mono text-base font-extrabold text-cyan-400 bg-slate-900 px-3 py-0.5 rounded-lg border border-slate-800">
+                      <span className="font-mono tabular-nums text-sm sm:text-base font-extrabold text-sky-400 bg-[#0b101e] px-3 py-0.5 rounded-lg border border-white/[0.08]">
                         {aiPostCount} Posts
                       </span>
                     </div>
@@ -1121,9 +1127,9 @@ export default function PricingPlans() {
                       step="1"
                       value={aiPostCount}
                       onChange={(e) => setAiPostCount(parseInt(e.target.value) || 0)}
-                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500"
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400"
                     />
-                    <div className="flex justify-between text-[11px] text-slate-500 mt-1.5 font-mono">
+                    <div className="flex justify-between text-[11px] text-slate-500 mt-1.5 font-mono tabular-nums">
                       <span>0 posts</span>
                       <span>Subtotal: PKR {totalPostsCost.toLocaleString()}</span>
                       <span>50 posts</span>
@@ -1132,12 +1138,12 @@ export default function PricingPlans() {
 
                   {/* Reel Quantity Slider */}
                   <div>
-                    <div className="flex justify-between items-center mb-2">
+                    <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                       <label className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
-                        <Film className="w-4 h-4 text-cyan-400" />
+                        <Film className="w-4 h-4 text-sky-400" />
                         <span>Number of AI Reels (PKR 150 each):</span>
                       </label>
-                      <span className="font-mono text-base font-extrabold text-cyan-400 bg-slate-900 px-3 py-0.5 rounded-lg border border-slate-800">
+                      <span className="font-mono tabular-nums text-sm sm:text-base font-extrabold text-sky-400 bg-[#0b101e] px-3 py-0.5 rounded-lg border border-white/[0.08]">
                         {aiReelCount} Reels
                       </span>
                     </div>
@@ -1148,9 +1154,9 @@ export default function PricingPlans() {
                       step="1"
                       value={aiReelCount}
                       onChange={(e) => setAiReelCount(parseInt(e.target.value) || 0)}
-                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400"
                     />
-                    <div className="flex justify-between text-[11px] text-slate-500 mt-1.5 font-mono">
+                    <div className="flex justify-between text-[11px] text-slate-500 mt-1.5 font-mono tabular-nums">
                       <span>0 reels</span>
                       <span>Subtotal: PKR {totalReelsCost.toLocaleString()}</span>
                       <span>30 reels</span>
@@ -1159,16 +1165,16 @@ export default function PricingPlans() {
                 </div>
 
                 {/* Total Summary & WhatsApp Order CTA */}
-                <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-950/40 via-slate-900 to-cyan-950/40 border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="p-5 rounded-2xl bg-[#0b101e] border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs text-slate-400 uppercase tracking-wider font-mono">
+                    <div className="text-xs text-slate-400 uppercase tracking-wider font-mono tabular-nums">
                       Estimated Package Total ({aiPostCount} Posts + {aiReelCount} Reels):
                     </div>
                     <div className="flex items-baseline space-x-2 mt-1">
-                      <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                      <span className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums">
                         PKR {totalAiCostPKR.toLocaleString()}
                       </span>
-                      <span className="text-xs text-slate-400 font-mono">
+                      <span className="text-xs text-slate-400 font-mono tabular-nums">
                         (~${totalAiCostUSD} USD)
                       </span>
                     </div>
@@ -1179,7 +1185,7 @@ export default function PricingPlans() {
                       href={generateAiWhatsAppLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 flex items-center justify-center space-x-2 transition-all cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer"
                     >
                       <Phone className="w-4 h-4" />
                       <span>Order via WhatsApp Now</span>
@@ -1194,9 +1200,9 @@ export default function PricingPlans() {
         )}
 
         {/* Guarantees & Trust Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 rounded-3xl bg-slate-900/30 border border-slate-800 backdrop-blur-md">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 p-5 sm:p-6 rounded-3xl bg-[#0b101e]/85 border border-white/[0.08] backdrop-blur-md">
           <div className="flex items-center space-x-3.5">
-            <div className="p-3 rounded-2xl bg-cyan-950/50 border border-cyan-500/30 text-cyan-400 shrink-0">
+            <div className="p-3 rounded-2xl bg-sky-500/10 border border-sky-400/20 text-sky-400 shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -1206,7 +1212,7 @@ export default function PricingPlans() {
           </div>
 
           <div className="flex items-center space-x-3.5">
-            <div className="p-3 rounded-2xl bg-purple-950/50 border border-purple-500/30 text-purple-400 shrink-0">
+            <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/20 text-indigo-400 shrink-0">
               <Wrench className="w-5 h-5" />
             </div>
             <div>
@@ -1216,7 +1222,7 @@ export default function PricingPlans() {
           </div>
 
           <div className="flex items-center space-x-3.5">
-            <div className="p-3 rounded-2xl bg-emerald-950/50 border border-emerald-500/30 text-emerald-400 shrink-0">
+            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 text-emerald-400 shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -1226,7 +1232,7 @@ export default function PricingPlans() {
           </div>
 
           <div className="flex items-center space-x-3.5">
-            <div className="p-3 rounded-2xl bg-pink-950/50 border border-pink-500/30 text-pink-400 shrink-0">
+            <div className="p-3 rounded-2xl bg-pink-500/10 border border-pink-400/20 text-pink-400 shrink-0">
               <Phone className="w-5 h-5" />
             </div>
             <div>

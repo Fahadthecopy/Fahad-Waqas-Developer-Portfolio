@@ -24,229 +24,193 @@ export default function PlexusBackground({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let animationFrameId: number;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Particle class
+    const fov = 450;
+
     class Particle {
       x: number;
       y: number;
+      z: number;
       vx: number;
       vy: number;
+      vz: number;
       radius: number;
       color: string;
-      baseAlpha: number;
 
       constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = (Math.random() - 0.5) * 0.4;
-        this.radius = Math.random() * 2 + 1;
-        this.baseAlpha = Math.random() * 0.5 + 0.2;
-        
-        if (theme === 'light') {
-          const lightColors = [
-            'rgba(99, 102, 241, 0.4)', // Indigo
-            'rgba(14, 165, 233, 0.4)', // Sky
-            'rgba(168, 85, 247, 0.35)', // Purple
-          ];
+        this.x = (Math.random() - 0.5) * width * 1.35;
+        this.y = (Math.random() - 0.5) * height * 1.35;
+        this.z = Math.random() * 550 + 80;
+        this.vx = (Math.random() - 0.5) * 0.25;
+        this.vy = (Math.random() - 0.5) * 0.25;
+        this.vz = (Math.random() - 0.5) * 0.2;
+        this.radius = Math.random() * 1.5 + 0.8;
+
+        if (theme === 'light' || backgroundStyle === 'studio_light') {
+          const lightColors = ['rgba(2, 132, 199, 0.35)', 'rgba(79, 70, 229, 0.3)', 'rgba(100, 116, 139, 0.28)'];
           this.color = lightColors[Math.floor(Math.random() * lightColors.length)];
         } else {
-          const darkColors = [
-            'rgba(168, 85, 247, 0.45)', // Purple
-            'rgba(6, 182, 212, 0.45)',  // Cyan
-            'rgba(139, 92, 246, 0.35)', // Violet
-          ];
+          const darkColors = ['rgba(56, 189, 248, 0.65)', 'rgba(129, 140, 248, 0.55)', 'rgba(148, 163, 184, 0.45)'];
           this.color = darkColors[Math.floor(Math.random() * darkColors.length)];
         }
       }
 
       update() {
+        if (prefersReducedMotion) return;
         this.x += this.vx;
         this.y += this.vy;
+        this.z += this.vz;
 
-        if (this.x < 0 || this.x > width) this.vx = -this.vx;
-        if (this.y < 0 || this.y > height) this.vy = -this.vy;
-      }
-
-      draw(context: CanvasRenderingContext2D) {
-        context.beginPath();
-        context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        context.fillStyle = this.color;
-        if (theme === 'dark') {
-          context.shadowBlur = 8;
-          context.shadowColor = this.color;
-        }
-        context.fill();
-        context.shadowBlur = 0;
+        if (this.x < -width) this.x = width;
+        if (this.x > width) this.x = -width;
+        if (this.y < -height) this.y = height;
+        if (this.y > height) this.y = -height;
+        if (this.z < 80) this.z = 550;
+        if (this.z > 550) this.z = 80;
       }
     }
 
-    const particleCount = backgroundStyle === 'minimal_grid' ? 30 : Math.min(Math.floor((width * height) / 14000), 100);
+    const baseCount = backgroundStyle === 'minimal_grid' ? 24 : backgroundStyle === 'plexus_matrix' ? 68 : 44;
+    const particleCount = Math.min(Math.floor((width * height) / 22000), baseCount);
     const particles: Particle[] = [];
     for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle());
     }
 
-    let mouseX = -1000;
-    let mouseY = -1000;
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+      if (prefersReducedMotion) return;
+      targetMouseX = (e.clientX - width / 2) * 0.04;
+      targetMouseY = (e.clientY - height / 2) * 0.04;
     };
 
     const handleMouseLeave = () => {
-      mouseX = -1000;
-      mouseY = -1000;
+      targetMouseX = 0;
+      targetMouseY = 0;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    let time = 0;
+    const drawFrame = () => {
+      mouseX += (targetMouseX - mouseX) * 0.04;
+      mouseY += (targetMouseY - mouseY) * 0.04;
 
-    const animate = () => {
-      time += 0.01;
       ctx.clearRect(0, 0, width, height);
 
-      // Render base background style
-      if (theme === 'light' || backgroundStyle === 'studio_light') {
-        // Crisp light daylight background
+      const isLightCanvas = theme === 'light' || backgroundStyle === 'studio_light';
+
+      if (isLightCanvas) {
         const lightGrad = ctx.createLinearGradient(0, 0, width, height);
         lightGrad.addColorStop(0, '#f8fafc');
-        lightGrad.addColorStop(0.5, '#f1f5f9');
+        lightGrad.addColorStop(0.55, '#f1f5f9');
         lightGrad.addColorStop(1, '#e2e8f0');
         ctx.fillStyle = lightGrad;
         ctx.fillRect(0, 0, width, height);
-      } else if (backgroundStyle === 'cosmic_mesh') {
-        // Soft animated gradient orbs
-        ctx.fillStyle = '#060710';
-        ctx.fillRect(0, 0, width, height);
+      } else {
+        const bgGrad = ctx.createRadialGradient(
+          width / 2 + mouseX,
+          height * 0.35 + mouseY,
+          20,
+          width / 2,
+          height / 2,
+          Math.max(width, height) * 0.95
+        );
 
-        const orb1X = width * 0.3 + Math.sin(time) * 100;
-        const orb1Y = height * 0.3 + Math.cos(time * 0.8) * 80;
-        const g1 = ctx.createRadialGradient(orb1X, orb1Y, 10, orb1X, orb1Y, 450);
-        g1.addColorStop(0, 'rgba(126, 34, 206, 0.25)');
-        g1.addColorStop(1, 'rgba(126, 34, 206, 0)');
-        ctx.fillStyle = g1;
-        ctx.fillRect(0, 0, width, height);
+        if (backgroundStyle === 'indigo_aurora') {
+          bgGrad.addColorStop(0, '#0a1230');
+          bgGrad.addColorStop(0.5, '#060a1c');
+          bgGrad.addColorStop(1, '#03050d');
+        } else if (backgroundStyle === 'cosmic_mesh') {
+          bgGrad.addColorStop(0, '#0d0b24');
+          bgGrad.addColorStop(0.5, '#060814');
+          bgGrad.addColorStop(1, '#03040a');
+        } else {
+          bgGrad.addColorStop(0, '#091124');
+          bgGrad.addColorStop(0.5, '#050812');
+          bgGrad.addColorStop(1, '#03050b');
+        }
 
-        const orb2X = width * 0.7 + Math.cos(time * 0.9) * 120;
-        const orb2Y = height * 0.7 + Math.sin(time) * 90;
-        const g2 = ctx.createRadialGradient(orb2X, orb2Y, 10, orb2X, orb2Y, 500);
-        g2.addColorStop(0, 'rgba(6, 182, 212, 0.22)');
-        g2.addColorStop(1, 'rgba(6, 182, 212, 0)');
-        ctx.fillStyle = g2;
-        ctx.fillRect(0, 0, width, height);
-      } else if (backgroundStyle === 'indigo_aurora') {
-        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-        bgGrad.addColorStop(0, '#040714');
-        bgGrad.addColorStop(0.5, '#0b112c');
-        bgGrad.addColorStop(1, '#020308');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
-      } else if (backgroundStyle === 'minimal_grid') {
-        ctx.fillStyle = '#070a12';
-        ctx.fillRect(0, 0, width, height);
+      }
 
-        // Tech grid lines
+      // Subtle Architectural Dot Grid for minimal_grid style or clean studio feel
+      if (backgroundStyle === 'minimal_grid') {
+        const spacing = 48;
+        ctx.fillStyle = isLightCanvas ? 'rgba(15, 23, 42, 0.06)' : 'rgba(148, 163, 184, 0.07)';
+        for (let gx = 24; gx < width; gx += spacing) {
+          for (let gy = 24; gy < height; gy += spacing) {
+            ctx.fillRect(gx, gy, 1.5, 1.5);
+          }
+        }
+      }
+
+      // Project particles smoothly
+      const screenPoints = particles.map((p) => {
+        p.update();
+        const scale = fov / (fov + p.z);
+        return {
+          x: width / 2 + (p.x + mouseX) * scale,
+          y: height / 2 + (p.y + mouseY) * scale,
+          scale,
+          radius: p.radius,
+          color: p.color
+        };
+      });
+
+      // Draw restrained particle dots
+      screenPoints.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.8, p.radius * p.scale), 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+
+      // Draw soft connecting lines only in plexus_matrix or deep_space (subtle)
+      if (backgroundStyle !== 'minimal_grid') {
+        const maxDist = backgroundStyle === 'plexus_matrix' ? 125 : 95;
         ctx.lineWidth = 0.5;
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.07)';
-        const gridSize = 48;
-        for (let x = 0; x < width; x += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, height);
-          ctx.stroke();
-        }
-        for (let y = 0; y < height; y += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(width, y);
-          ctx.stroke();
-        }
-      } else {
-        // Deep Space Obsidian Default
-        const gradient = ctx.createRadialGradient(
-          width / 2,
-          height / 2,
-          10,
-          width / 2,
-          height / 2,
-          Math.max(width, height)
-        );
-        gradient.addColorStop(0, '#0a0d1d');
-        gradient.addColorStop(0.6, '#060813');
-        gradient.addColorStop(1, '#020307');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, width, height);
-      }
-
-      // Update and draw particles (for non-minimal grid or subtle plexus)
-      if (backgroundStyle !== 'studio_light' || theme === 'dark') {
-        particles.forEach((p) => {
-          p.update();
-          p.draw(ctx);
-        });
-
-        // Draw connecting lines (plexus)
-        ctx.lineWidth = 0.6;
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
+        for (let i = 0; i < screenPoints.length; i++) {
+          for (let j = i + 1; j < screenPoints.length; j++) {
+            const dx = screenPoints[i].x - screenPoints[j].x;
+            const dy = screenPoints[i].y - screenPoints[j].y;
             const dist = Math.sqrt(dx * dx + dy * dy);
 
-            if (dist < 125) {
-              const alpha = (1 - dist / 125) * (theme === 'light' ? 0.2 : 0.16);
-              ctx.strokeStyle = theme === 'light' 
-                ? `rgba(99, 102, 241, ${alpha})`
-                : `rgba(139, 92, 246, ${alpha})`;
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.stroke();
-            }
-          }
-
-          // Cursor interaction line
-          if (mouseX !== -1000) {
-            const dx = particles[i].x - mouseX;
-            const dy = particles[i].y - mouseY;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < 160) {
-              const alpha = (1 - dist / 160) * 0.3;
-              ctx.strokeStyle = theme === 'light'
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (isLightCanvas ? 0.12 : 0.11);
+              ctx.strokeStyle = isLightCanvas
                 ? `rgba(14, 165, 233, ${alpha})`
-                : `rgba(6, 182, 212, ${alpha})`;
+                : `rgba(56, 189, 248, ${alpha})`;
               ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(mouseX, mouseY);
+              ctx.moveTo(screenPoints[i].x, screenPoints[i].y);
+              ctx.lineTo(screenPoints[j].x, screenPoints[j].y);
               ctx.stroke();
             }
           }
         }
       }
 
-      animationFrameId = requestAnimationFrame(animate);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(drawFrame);
+      }
     };
 
-    animate();
+    drawFrame();
 
     const handleResize = () => {
       if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-
-      const newCount = backgroundStyle === 'minimal_grid' ? 30 : Math.min(Math.floor((width * height) / 14000), 100);
-      particles.length = 0;
-      for (let i = 0; i < newCount; i++) {
-        particles.push(new Particle());
-      }
+      if (prefersReducedMotion) drawFrame();
     };
 
     window.addEventListener('resize', handleResize);
@@ -262,7 +226,7 @@ export default function PlexusBackground({
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full -z-20 pointer-events-none transition-opacity duration-700"
+      className="fixed inset-0 w-full h-full -z-20 pointer-events-none transition-opacity duration-500"
       id="ambient-plexus-bg"
     />
   );

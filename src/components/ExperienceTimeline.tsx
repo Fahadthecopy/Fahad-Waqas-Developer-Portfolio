@@ -81,74 +81,73 @@ export default function ExperienceTimeline() {
     <section 
       id="experience" 
       ref={containerRef}
-      className="py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-950/40"
+      className="py-16 sm:py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto relative z-10">
         {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h3 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2 drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
-            06 / History & Education
-          </h3>
-          <h2 className="text-white text-3xl sm:text-4xl font-bold tracking-tight">
-            Work & Learning <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Timeline</span>
+        <div className="text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-sky-400 text-xs font-mono tracking-wider uppercase mb-3">
+            <Terminal className="w-3.5 h-3.5 text-sky-400" />
+            <span>06. Career & Learning Timeline</span>
+          </div>
+          <h2 className="font-display text-white text-3xl sm:text-5xl font-extrabold tracking-tight">
+            Work & Learning <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Timeline</span>
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-sky-400 to-indigo-500 mx-auto mt-5 rounded-full" />
         </div>
 
         {/* Vertical Timeline Tree */}
-        <div className="relative border-l border-slate-800 ml-4 sm:ml-6 space-y-12 pb-4">
+        <div className="relative border-l border-white/[0.12] ml-4 sm:ml-6 space-y-8 sm:space-y-12 pb-4">
           {timelineData.map((item, idx) => {
             const Icon = item.icon;
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, x: -30 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="relative pl-8 sm:pl-10 group"
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.25, delay: idx * 0.05 }}
+                className="relative pl-7 sm:pl-10 group"
               >
                 {/* Timeline node circle */}
-                <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-slate-950 border border-slate-800 flex items-center justify-center group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] transition-all duration-300">
-                  <Icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 transition-colors" />
+                <div className="absolute -left-[17px] sm:-left-[19px] top-1.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0b101e] border border-sky-400/40 flex items-center justify-center group-hover:border-sky-400/70 transition-colors duration-200">
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400 group-hover:text-sky-300 transition-colors" />
                 </div>
 
                 {/* Timeline Card Content */}
-                <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-purple-500/30 hover:bg-slate-900/60 transition-all duration-300 relative shadow-md">
-                  {/* Glowing tag for date */}
-                  <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono font-bold tracking-wider text-cyan-400 bg-cyan-950/30 border border-cyan-500/20 px-2.5 py-1 rounded-full mb-3 uppercase">
-                    <Calendar className="w-3 h-3" />
+                <div className="p-4 sm:p-6 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/35 hover:bg-[#10172b] transition-all duration-200 relative backdrop-blur-md shadow-lg">
+                  {/* Date tag */}
+                  <span className="inline-flex items-center space-x-1.5 text-[11px] font-mono font-semibold tracking-wider text-sky-300 bg-sky-500/10 border border-sky-400/20 px-3 py-1 rounded-md mb-3 uppercase">
+                    <Calendar className="w-3.5 h-3.5 text-sky-400" />
                     <span>{item.year}</span>
                   </span>
 
-                  <h3 className="text-white text-lg font-bold tracking-wide">
+                  <h3 className="font-display text-white text-lg sm:text-xl font-bold tracking-wide group-hover:text-sky-300 transition-colors">
                     {item.role}
                   </h3>
-                  <h4 className="text-purple-400 text-xs sm:text-sm font-semibold mt-1">
+                  <h4 className="text-sky-400 text-xs sm:text-sm font-semibold mt-1">
                     {item.company}
                   </h4>
 
-                  <p className="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
+                  <p className="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
                     {item.description}
                   </p>
 
                   {/* Bullet list */}
-                  <ul className="mt-4 space-y-2 border-t border-slate-800/50 pt-4">
+                  <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
                     {item.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="text-xs text-slate-500 flex items-start">
-                        <CheckCircle className="w-3.5 h-3.5 text-cyan-400 mt-0.5 mr-2 shrink-0" />
+                      <li key={bIdx} className="text-xs text-slate-400 flex items-start">
+                        <CheckCircle className="w-3.5 h-3.5 text-sky-400 mt-0.5 mr-2 shrink-0" />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
 
                   {/* Tech tags list */}
-                  <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-800/30">
+                  <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/[0.06]">
                     {item.tags.map(t => (
                       <span 
                         key={t}
-                        className="text-[9px] font-mono text-slate-400 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800"
+                        className="text-[10px] font-mono text-slate-300 bg-white/[0.04] px-2.5 py-0.5 rounded border border-white/[0.08] hover:border-sky-400/35 transition-colors"
                       >
                         {t}
                       </span>

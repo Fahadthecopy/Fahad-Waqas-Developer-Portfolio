@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
 import { 
   Mail, 
@@ -59,6 +59,27 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
 
+  useEffect(() => {
+    const handleSelectService = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      const map: Record<string, string> = {
+        'Web Development': 'web_dev_pro',
+        'Complete SEO': 'seo_complete',
+        'Guest Posting': 'guest_posting',
+        'Keyword Researching': 'seo_keywords',
+        'Keyword Research': 'seo_keywords',
+        'SEO Blogging': 'seo_blogging',
+        'Complete AI': 'complete_ai',
+        'Complete Website Growth Solution': 'digital_marketing'
+      };
+      if (detail && map[detail]) {
+        setForm(prev => ({ ...prev, service: map[detail] }));
+      }
+    };
+    window.addEventListener('selectService', handleSelectService);
+    return () => window.removeEventListener('selectService', handleSelectService);
+  }, []);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setForm(prev => ({ ...prev, [name]: value }));
@@ -102,78 +123,75 @@ export default function Contact() {
     <section 
       id="contact" 
       ref={containerRef}
-      className="py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-950/20"
+      className="py-16 sm:py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
-      {/* Glow highlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[180px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Heading */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 text-xs font-mono mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Zero-Friction Consultation & Project Brief</span>
+        <div className="text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-sky-400 text-xs font-mono mb-3 max-w-full">
+            <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            <span className="truncate">09 // ZERO-FRICTION CONSULTATION & INTAKE</span>
           </div>
-          <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            Have a Project in <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">Mind?</span>
+          <h2 className="font-display text-white text-3xl sm:text-5xl font-extrabold tracking-tight">
+            Have a Project in <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Mind?</span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed">
+          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed">
             Having a problem with your website, SEO, content, keywords, or backlinks? Don't worry. We diagnose the problem first, explain what went wrong, and recommend the exact right solution.
           </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-sky-400 to-indigo-500 mx-auto mt-5 rounded-full" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           {/* Left Column: Contact info, Reassurance & Map */}
-          <div className="lg:col-span-5 flex flex-col space-y-6">
-            <div className="flex items-center space-x-3.5 pb-2 border-b border-slate-800/80">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-cyan-400/80 shadow-lg shadow-cyan-500/20 bg-slate-900 shrink-0">
+          <div className="lg:col-span-5 flex flex-col space-y-6 min-w-0">
+            <div className="flex items-center space-x-3.5 pb-4 border-b border-white/[0.08]">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden border border-white/20 bg-[#0b101e] shrink-0 relative group">
                 <img 
                   src={currentPortraitUrl} 
                   alt="Muhammad Fahad Waqas" 
-                  className="w-full h-full object-cover" 
+                  className="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-95" 
                   referrerPolicy="no-referrer"
                 />
               </div>
               <div>
-                <h3 className="text-white text-lg sm:text-xl font-bold tracking-tight">
+                <h3 className="font-display text-white text-lg sm:text-xl font-bold tracking-tight">
                   Muhammad Fahad Waqas
                 </h3>
-                <p className="text-cyan-400 text-xs font-mono font-medium">
+                <p className="text-sky-400 text-xs font-mono font-medium">
                   Direct Response & Website Repair Channels
                 </p>
               </div>
             </div>
 
             {/* Micro details grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {/* Email */}
-              <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-purple-500/30 transition-all duration-300">
-                <Mail className="w-5 h-5 text-cyan-400 mb-2" />
+              <div className="p-4 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/40 transition-all duration-200">
+                <Mail className="w-5 h-5 text-sky-400 mb-2" />
                 <h4 className="text-slate-400 text-[11px] uppercase tracking-wider font-mono">Email Us</h4>
-                <a href="mailto:fahad456677gg@gmail.com" className="text-white text-xs sm:text-sm font-semibold mt-0.5 block hover:text-cyan-400 break-all transition-colors">
+                <a href="mailto:fahad456677gg@gmail.com" className="text-white text-xs sm:text-sm font-semibold mt-0.5 block hover:text-sky-400 break-all transition-colors">
                   fahad456677gg@gmail.com
                 </a>
               </div>
 
               {/* Phone / WhatsApp */}
-              <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/30 transition-all duration-300">
+              <div className="p-4 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-emerald-400/40 transition-all duration-200">
                 <Phone className="w-5 h-5 text-emerald-400 mb-2" />
                 <h4 className="text-slate-400 text-[11px] uppercase tracking-wider font-mono">Call / WhatsApp</h4>
                 <div className="flex flex-col space-y-0.5 mt-0.5">
-                  <a href="https://wa.me/923000610586" target="_blank" rel="noopener noreferrer" className="text-white text-xs sm:text-sm font-semibold hover:text-emerald-400 transition-colors">
+                  <a href="https://wa.me/923000610586" target="_blank" rel="noopener noreferrer" className="text-white text-xs sm:text-sm font-semibold font-mono tabular-nums hover:text-emerald-400 transition-colors">
                     0300 0610586
                   </a>
-                  <a href="https://wa.me/92305762253" target="_blank" rel="noopener noreferrer" className="text-slate-300 text-xs font-semibold hover:text-emerald-400 transition-colors">
+                  <a href="https://wa.me/92305762253" target="_blank" rel="noopener noreferrer" className="text-slate-300 text-xs font-semibold font-mono tabular-nums hover:text-emerald-400 transition-colors">
                     0305 7562253
                   </a>
                 </div>
               </div>
 
               {/* Location */}
-              <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-purple-500/30 transition-all duration-300">
-                <MapPin className="w-5 h-5 text-cyan-400 mb-2" />
+              <div className="p-4 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/40 transition-all duration-200">
+                <MapPin className="w-5 h-5 text-sky-400 mb-2" />
                 <h4 className="text-slate-400 text-[11px] uppercase tracking-wider font-mono">Location</h4>
                 <span className="text-white text-xs font-semibold mt-0.5 block">
                   Dara Bakha, Bahawalpur, PK
@@ -181,8 +199,8 @@ export default function Contact() {
               </div>
 
               {/* Operating Hrs */}
-              <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-purple-500/30 transition-all duration-300">
-                <Clock className="w-5 h-5 text-cyan-400 mb-2" />
+              <div className="p-4 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/40 transition-all duration-200">
+                <Clock className="w-5 h-5 text-sky-400 mb-2" />
                 <h4 className="text-slate-400 text-[11px] uppercase tracking-wider font-mono">Availability</h4>
                 <span className="text-white text-xs font-semibold mt-0.5 block">
                   Mon – Sat (Fast Response)
@@ -191,42 +209,42 @@ export default function Contact() {
             </div>
 
             {/* Our Problem-Solving Promise Box */}
-            <div className="p-5 rounded-2xl bg-slate-900/50 border border-cyan-500/30">
-              <div className="flex items-center space-x-2 text-cyan-400 font-bold text-xs mb-2">
-                <ShieldCheck className="w-4 h-4" />
+            <div className="p-5 rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] relative overflow-hidden">
+              <div className="flex items-center space-x-2 text-sky-300 font-bold text-xs mb-3 font-mono">
+                <ShieldCheck className="w-4 h-4 text-sky-400" />
                 <span>Our 5-Step Client Promise</span>
               </div>
-              <ul className="space-y-1.5 text-slate-300 text-xs">
+              <ul className="space-y-2 text-slate-300 text-xs">
                 <li className="flex items-start">
-                  <span className="text-cyan-400 mr-2 font-mono">1.</span>
+                  <span className="text-sky-400 mr-2 font-mono font-bold">1.</span>
                   <span><strong>Listen & Understand:</strong> We review your exact requirement or bug description.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-cyan-400 mr-2 font-mono">2.</span>
+                  <span className="text-sky-400 mr-2 font-mono font-bold">2.</span>
                   <span><strong>Diagnose First:</strong> We isolate root causes before proposing any changes.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-cyan-400 mr-2 font-mono">3.</span>
+                  <span className="text-sky-400 mr-2 font-mono font-bold">3.</span>
                   <span><strong>Transparent Scope:</strong> We recommend only the service you truly need.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-cyan-400 mr-2 font-mono">4.</span>
+                  <span className="text-sky-400 mr-2 font-mono font-bold">4.</span>
                   <span><strong>Build & Verify:</strong> Rigorous 11-point testing before final delivery.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-cyan-400 mr-2 font-mono">5.</span>
+                  <span className="text-sky-400 mr-2 font-mono font-bold">5.</span>
                   <span><strong>Ongoing Support:</strong> Complete walkthrough and post-launch backing.</span>
                 </li>
               </ul>
             </div>
 
             {/* Social icons */}
-            <div className="flex items-center space-x-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <a 
                 href="https://github.com/Fahadthecopy" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-white transition-colors hover:border-purple-500/40"
+                className="p-3 rounded-xl bg-[#0b101e] border border-white/[0.08] text-slate-300 hover:text-sky-400 transition-all hover:border-sky-400/50"
                 title="GitHub (@Fahadthecopy)"
               >
                 <Github className="w-4.5 h-4.5" />
@@ -235,26 +253,37 @@ export default function Contact() {
                 href="https://linkedin.com/in/Fahad-Waqas" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-cyan-400 transition-colors hover:border-cyan-500/40"
+                className="p-3 rounded-xl bg-[#0b101e] border border-white/[0.08] text-slate-300 hover:text-sky-400 transition-all hover:border-sky-400/50"
                 title="LinkedIn"
               >
                 <Linkedin className="w-4.5 h-4.5" />
               </a>
               <a 
-                href="https://facebook.com/Fahad-Waqas" 
+                href="https://x.com/FahadTheCopyPro#/" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-blue-500 transition-colors"
-                title="Facebook"
+                className="p-3 rounded-xl bg-[#0b101e] border border-white/[0.08] text-slate-300 hover:text-sky-400 transition-all hover:border-sky-400/50"
+                title="X (Twitter) (@FahadTheCopyPro)"
+              >
+                <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a 
+                href="https://www.facebook.com/profile.php?id=61555742918454" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="p-3 rounded-xl bg-[#0b101e] border border-white/[0.08] text-slate-300 hover:text-blue-400 transition-all hover:border-blue-400/50"
+                title="Facebook Profile"
               >
                 <Facebook className="w-4.5 h-4.5" />
               </a>
               <a 
-                href="https://instagram.com/Fahad-Waqas" 
+                href="https://www.instagram.com/fahadwaqas892/" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-pink-500 transition-colors"
-                title="Instagram"
+                className="p-3 rounded-xl bg-[#0b101e] border border-white/[0.08] text-slate-300 hover:text-pink-400 transition-all hover:border-pink-400/50"
+                title="Instagram (@fahadwaqas892)"
               >
                 <Instagram className="w-4.5 h-4.5" />
               </a>
@@ -262,19 +291,22 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Custom Interactive Form (Project Brief) */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl bg-slate-900/40 border border-purple-500/20 backdrop-blur-md relative"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.25 }}
+              className="p-5 sm:p-8 rounded-3xl bg-[#0b101e]/95 border border-white/[0.08] hover:border-white/[0.15] backdrop-blur-xl relative shadow-xl overflow-hidden"
             >
+              {/* Top Accent */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
+
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h3 className="text-white text-xl font-bold tracking-tight">
+                  <h3 className="font-display text-white text-xl sm:text-2xl font-bold tracking-tight">
                     Project Brief & Requirement Intake
                   </h3>
-                  <p className="text-slate-400 text-xs mt-1">
+                  <p className="text-slate-400 text-xs sm:text-sm mt-1">
                     Fill out your project details for an immediate, transparent proposal
                   </p>
                 </div>
@@ -284,14 +316,14 @@ export default function Contact() {
                 {/* 1. Name & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-xs font-mono uppercase text-slate-400">Full Name *</label>
+                    <label className="text-xs font-mono uppercase text-slate-300">Full Name *</label>
                     <input
                       type="text"
                       name="name"
                       value={form.name}
                       onChange={handleInputChange}
-                      className={`w-full px-3.5 py-2 rounded-xl bg-slate-950 border text-slate-200 text-xs focus:outline-none transition-all ${
-                        errors.name ? 'border-red-500 focus:border-red-500' : 'border-slate-800 focus:border-purple-500'
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#050811] border text-slate-100 text-xs focus:outline-none transition-all ${
+                        errors.name ? 'border-red-500 focus:border-red-500' : 'border-white/[0.08] focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30'
                       }`}
                       placeholder="e.g. David Miller"
                     />
@@ -304,14 +336,14 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-mono uppercase text-slate-400">Email Address *</label>
+                    <label className="text-xs font-mono uppercase text-slate-300">Email Address *</label>
                     <input
                       type="email"
                       name="email"
                       value={form.email}
                       onChange={handleInputChange}
-                      className={`w-full px-3.5 py-2 rounded-xl bg-slate-950 border text-slate-200 text-xs focus:outline-none transition-all ${
-                        errors.email ? 'border-red-500 focus:border-red-500' : 'border-slate-800 focus:border-purple-500'
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#050811] border text-slate-100 text-xs focus:outline-none transition-all ${
+                        errors.email ? 'border-red-500 focus:border-red-500' : 'border-white/[0.08] focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30'
                       }`}
                       placeholder="e.g. david@company.com"
                     />
@@ -327,25 +359,25 @@ export default function Contact() {
                 {/* 2. Phone & Existing Website URL */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-xs font-mono uppercase text-slate-400">Phone / WhatsApp</label>
+                    <label className="text-xs font-mono uppercase text-slate-300">Phone / WhatsApp</label>
                     <input
                       type="text"
                       name="phone"
                       value={form.phone}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-purple-500 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-100 text-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 transition-all"
                       placeholder="e.g. +1 (555) 123-4567"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-mono uppercase text-slate-400">Website URL (if existing)</label>
+                    <label className="text-xs font-mono uppercase text-slate-300">Website URL (if existing)</label>
                     <input
                       type="text"
                       name="websiteUrl"
                       value={form.websiteUrl}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-purple-500 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-100 text-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 transition-all"
                       placeholder="e.g. https://mybrand.com"
                     />
                   </div>
@@ -354,37 +386,37 @@ export default function Contact() {
                 {/* 3. Service Category, Budget, Timeline */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs font-mono uppercase text-slate-400">Target Service</label>
+                    <label className="text-xs font-mono uppercase text-slate-300">Target Service</label>
                     <select
                       name="service"
                       value={form.service}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-purple-500 transition-colors"
+                      className="w-full px-3 py-2.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-100 text-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 transition-all cursor-pointer"
                     >
                       <option value="web_dev_basic">Basic Website (PKR 10,000)</option>
                       <option value="web_dev_pro">Professional Website (PKR 20,000)</option>
                       <option value="web_dev_bundle">2 or 3 Websites Package (PKR 25,000 - 30,000)</option>
                       <option value="web_dev_premium">Premium High-Level Website (PKR 40,000)</option>
                       <option value="web_customization">Existing Website Customization & Code Cleanup</option>
-                      <option value="blog_basic">Basic Blogging Website (PKR 15,000)</option>
-                      <option value="blog_standard">Standard Blogging Website (PKR 25,000)</option>
-                      <option value="blog_advanced">Advanced Blogging Website (PKR 30,000)</option>
-                      <option value="seo_keywords">Keyword Research (From PKR 5,000)</option>
+                      <option value="seo_keywords">Keyword Researching (From PKR 5,000)</option>
                       <option value="seo_onpage">On-Page SEO (From PKR 10,000)</option>
                       <option value="seo_complete">Complete SEO Package (From PKR 20,000)</option>
-                      <option value="digital_marketing">Complete Digital Marketing (7 Pillars)</option>
+                      <option value="seo_blogging">SEO Blogging & Content Systems (From PKR 15,000)</option>
+                      <option value="guest_posting">Guest Posting & Niche Outreach</option>
+                      <option value="complete_ai">Complete AI (Images, Videos, Web & Chatbots)</option>
                       <option value="ai_posts_reels">AI Post & AI Reels Creation (From PKR 100)</option>
+                      <option value="digital_marketing">Complete Growth Partnership</option>
                       <option value="bug_fixing">Website Bug Fixing & Troubleshooting</option>
                     </select>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-mono uppercase text-slate-400">Budget Scope</label>
+                    <label className="text-xs font-mono uppercase text-slate-300">Budget Scope</label>
                     <select
                       name="budget"
                       value={form.budget}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-purple-500 transition-colors"
+                      className="w-full px-3 py-2.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-100 text-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 transition-all cursor-pointer"
                     >
                       <option value="pkr_100_5000">PKR 100 – 5,000 (AI Posts/Reels / Keywords)</option>
                       <option value="pkr_10000">PKR 10,000 (Basic Website / On-Page SEO)</option>
@@ -396,12 +428,12 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-mono uppercase text-slate-400">Timeline</label>
+                    <label className="text-xs font-mono uppercase text-slate-300">Timeline</label>
                     <select
                       name="timeline"
                       value={form.timeline}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-purple-500 transition-colors"
+                      className="w-full px-3 py-2.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-100 text-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 transition-all cursor-pointer"
                     >
                       <option value="urgent_24h">Urgent (24-48 Hours)</option>
                       <option value="1_2_weeks">1 – 2 Weeks</option>
@@ -412,14 +444,14 @@ export default function Contact() {
 
                 {/* 4. Project description / Issue description */}
                 <div className="space-y-1">
-                  <label className="text-xs font-mono uppercase text-slate-400">Project or Issue Description *</label>
+                  <label className="text-xs font-mono uppercase text-slate-300">Project or Issue Description *</label>
                   <textarea
                     name="message"
                     rows={4}
                     value={form.message}
                     onChange={handleInputChange}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-slate-200 text-xs focus:outline-none transition-all ${
-                      errors.message ? 'border-red-500 focus:border-red-500' : 'border-slate-800 focus:border-purple-500'
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#050811] border text-slate-100 text-xs focus:outline-none transition-all ${
+                      errors.message ? 'border-red-500 focus:border-red-500' : 'border-white/[0.08] focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30'
                     }`}
                     placeholder="Tell us what is broken, what you want to build, or your growth goals..."
                   />
@@ -432,17 +464,17 @@ export default function Contact() {
                 </div>
 
                 {/* Submit row & WhatsApp Quick button */}
-                <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-md hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all duration-300 flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+                    className="w-full sm:w-auto sm:flex-1 sm:min-w-[180px] px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      <div className="w-4.5 h-4.5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                      <div className="w-4.5 h-4.5 border-2 border-slate-950/20 border-t-slate-950 rounded-full animate-spin" />
                     ) : (
                       <>
-                        <Send className="w-4 h-4" />
+                        <Send className="w-4 h-4 text-slate-950" />
                         <span>Send Project Brief</span>
                       </>
                     )}
@@ -452,9 +484,9 @@ export default function Contact() {
                     href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20want%20to%20join%20your%20WhatsApp%20Channel!"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 font-semibold text-xs hover:border-emerald-400 hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg"
+                    className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 font-semibold text-xs hover:border-emerald-400/55 hover:bg-emerald-500/15 hover:text-white transition-colors duration-200 flex items-center justify-center space-x-2"
                   >
-                    <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
+                    <Radio className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>Join WhatsApp Channel</span>
                   </a>
 
@@ -462,31 +494,31 @@ export default function Contact() {
                     href="https://wa.me/923000610586"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-semibold text-xs hover:border-slate-500 hover:text-white transition-all duration-300 flex items-center justify-center space-x-2"
+                    className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-200 font-semibold text-xs hover:border-sky-400/35 hover:bg-white/[0.04] hover:text-sky-300 transition-colors duration-200 flex items-center justify-center space-x-2"
                   >
-                    <MessageSquare className="w-4 h-4 text-emerald-400" />
+                    <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>WhatsApp Direct (03000610586)</span>
                   </a>
                 </div>
               </form>
 
-              {/* Glowing success modal */}
+              {/* Confirmation modal */}
               <AnimatePresence>
                 {showSuccess && (
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    className="absolute inset-0 bg-slate-950/95 rounded-2xl flex flex-col items-center justify-center p-6 text-center z-10"
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    className="absolute inset-0 bg-[#050811]/95 rounded-3xl flex flex-col items-center justify-center p-6 text-center z-10"
                   >
-                    <CheckCircle className="w-14 h-14 text-cyan-400 drop-shadow-[0_0_15px_rgba(6,182,212,0.8)] mb-3 animate-bounce" />
-                    <h4 className="text-white text-lg font-bold">Project Brief Received!</h4>
+                    <CheckCircle className="w-14 h-14 text-sky-400 mb-3" />
+                    <h4 className="font-display text-white text-lg font-bold">Project Brief Received!</h4>
                     <p className="text-slate-400 text-xs sm:text-sm max-w-sm mt-2 leading-relaxed">
                       Thank you. We will review your requirements, diagnose the core technical scope, and respond with an exact plan within 12 hours.
                     </p>
                     <button
                       onClick={() => setShowSuccess(false)}
-                      className="px-5 py-2 mt-5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-purple-500/40 text-xs transition-colors cursor-pointer"
+                      className="px-5 py-2 mt-5 rounded-xl bg-[#0b101e] border border-white/[0.1] text-slate-300 hover:text-white hover:border-sky-400/40 text-xs transition-colors cursor-pointer"
                     >
                       Close Confirmation
                     </button>

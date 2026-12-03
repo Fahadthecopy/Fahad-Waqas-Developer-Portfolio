@@ -69,55 +69,54 @@ export default function Testimonials() {
     <section 
       id="testimonials" 
       ref={containerRef}
-      className="py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8"
+      className="py-16 sm:py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-600/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto relative z-10">
         {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h3 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2 drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
-            07 / Client Endorsements
-          </h3>
-          <h2 className="text-white text-3xl sm:text-4xl font-bold tracking-tight">
-            Client & Practice <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Reviews</span>
+        <div className="text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-sky-400 text-xs font-mono tracking-widest uppercase mb-3">
+            <MessageSquareQuote className="w-3.5 h-3.5 text-sky-400" />
+            <span>07. Verified Client Endorsements</span>
+          </div>
+          <h2 className="font-display text-white text-3xl sm:text-5xl font-extrabold tracking-tight">
+            Client & Practice <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Reviews</span>
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-sky-400 to-indigo-500 mx-auto mt-5 rounded-full" />
         </div>
 
         {/* Testimonials Slider Frame */}
-        <div className="relative p-8 sm:p-12 rounded-3xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-md shadow-2xl relative overflow-hidden min-h-[300px] flex flex-col justify-between">
-          <MessageSquareQuote className="w-10 h-10 text-purple-500/30 absolute top-6 left-6" />
+        <div className="relative p-5 sm:p-10 md:p-12 rounded-3xl bg-[#0b101e]/95 border border-white/[0.08] hover:border-sky-400/35 backdrop-blur-xl shadow-xl overflow-hidden min-h-[280px] sm:min-h-[320px] flex flex-col justify-between transition-colors duration-200 group">
+          <MessageSquareQuote className="w-7 h-7 sm:w-10 sm:h-10 text-sky-400/15 absolute top-4 left-4 sm:top-6 sm:left-6" />
 
           {/* Testimonial Content Wrapper */}
-          <div className="relative min-h-[140px] flex items-center justify-center">
+          <div className="relative min-h-[140px] flex items-center justify-center z-10 pt-6 sm:pt-4">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIndex}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
                 className="text-center space-y-4"
               >
                 {/* Stars */}
-                <div className="flex justify-center space-x-1">
+                <div className="flex justify-center space-x-1.5">
                   {[...Array(testimonialsData[activeIndex].rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]" />
+                    <Star key={i} className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300 fill-amber-300" />
                   ))}
                 </div>
 
                 {/* Review Text */}
-                <p className="text-slate-200 text-sm sm:text-base leading-relaxed italic max-w-2xl mx-auto">
+                <p className="text-slate-100 text-sm sm:text-base md:text-lg leading-relaxed italic max-w-2xl mx-auto font-light">
                   "{testimonialsData[activeIndex].text}"
                 </p>
 
                 {/* Person details */}
                 <div className="pt-2">
-                  <h4 className="text-white text-sm font-bold tracking-wide">
+                  <h4 className="font-display text-white text-base font-bold tracking-wide">
                     {testimonialsData[activeIndex].name}
                   </h4>
-                  <p className="text-cyan-400 text-xs mt-0.5">
+                  <p className="text-sky-400 text-xs sm:text-sm font-mono mt-0.5">
                     {testimonialsData[activeIndex].role} &mdash; <span className="text-slate-400">{testimonialsData[activeIndex].company}</span>
                   </p>
                 </div>
@@ -126,15 +125,17 @@ export default function Testimonials() {
           </div>
 
           {/* Controls */}
-          <div className="flex items-center justify-between border-t border-slate-800/60 pt-6 mt-8">
+          <div className="flex items-center justify-between border-t border-white/[0.06] pt-5 sm:pt-6 mt-6 sm:mt-8 z-10">
             {/* Index dots */}
             <div className="flex space-x-2">
               {testimonialsData.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActiveIndex(idx)}
-                  className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    activeIndex === idx ? 'bg-cyan-400 w-6 shadow-[0_0_8px_rgba(6,182,212,0.8)]' : 'bg-slate-700 hover:bg-slate-500'
+                  className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                    activeIndex === idx 
+                      ? 'bg-sky-400 w-7 sm:w-8' 
+                      : 'bg-slate-700 w-2 hover:bg-slate-500'
                   }`}
                   title={`Show testimonial ${idx + 1}`}
                 />
@@ -145,17 +146,17 @@ export default function Testimonials() {
             <div className="flex space-x-2">
               <button
                 onClick={handlePrev}
-                className="p-2 rounded-xl bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-white transition-all duration-200 cursor-pointer hover:border-purple-500/40"
+                className="p-2 sm:p-2.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-300 hover:text-sky-300 hover:border-sky-400/35 hover:bg-white/[0.04] transition-colors duration-200 cursor-pointer"
                 title="Previous testimonial"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </button>
               <button
                 onClick={handleNext}
-                className="p-2 rounded-xl bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-white transition-all duration-200 cursor-pointer hover:border-purple-500/40"
+                className="p-2 sm:p-2.5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-300 hover:text-sky-300 hover:border-sky-400/35 hover:bg-white/[0.04] transition-colors duration-200 cursor-pointer"
                 title="Next testimonial"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </button>
             </div>
           </div>

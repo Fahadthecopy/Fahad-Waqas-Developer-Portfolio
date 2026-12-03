@@ -342,26 +342,23 @@ export default function PortfolioShowcase() {
     <section 
       id="portfolio" 
       ref={sectionRef}
-      className="py-24 relative overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-950/20"
+      className="py-16 sm:py-24 relative overflow-x-clip px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
-
       <div className="max-w-7xl mx-auto">
         
         {/* Section Heading */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-sky-400 text-xs font-mono tracking-wider mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-sky-400" />
             <span>Featured Case Studies & Flagship Projects</span>
           </div>
-          <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            Proof of Work & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Live Demonstrations</span>
+          <h2 className="font-display text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
+            Proof of Work & <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Live Demonstrations</span>
           </h2>
           <p className="text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto mt-4 leading-relaxed">
             Explore 8 core production-ready projects demonstrating business websites, e-commerce systems, secure PHP/MySQL CRUD applications, dashboards, REST APIs, and SEO optimizations.
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-sky-400 to-indigo-500 mx-auto mt-5 rounded-full" />
         </div>
 
         {/* Filter Tab bar */}
@@ -370,10 +367,10 @@ export default function PortfolioShowcase() {
             <button
               key={opt.id}
               onClick={() => setFilter(opt.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 border cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border cursor-pointer ${
                 filter === opt.id
-                  ? 'bg-gradient-to-r from-purple-600 to-cyan-500 border-transparent text-white shadow-[0_0_15px_rgba(168,85,247,0.25)] scale-105'
-                  : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                  ? 'bg-sky-500/15 border-sky-400/60 text-white shadow-sm'
+                  : 'bg-[#0b101e]/80 border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.16]'
               }`}
             >
               {opt.label}
@@ -387,27 +384,30 @@ export default function PortfolioShowcase() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, idx) => (
+            {filteredProjects.map((project) => (
               <motion.div
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, delay: idx * 0.03 }}
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
                 key={project.id}
-                className="rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-purple-500/40 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col justify-between group overflow-hidden"
+                className="rounded-2xl bg-[#0b101e]/90 border border-white/[0.08] hover:border-sky-400/35 hover:bg-[#10172b] transition-colors duration-200 flex flex-col justify-between group overflow-hidden backdrop-blur-xl relative shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
               >
+                {/* Top Hairline Accent */}
+                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/35 to-transparent z-10" />
+
                 {/* Project Image Banner */}
                 {project.imageUrl && (
-                  <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#050811]">
                     <img 
                       src={project.imageUrl} 
                       alt={project.title} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                      className="w-full h-full object-cover group-hover:opacity-95 transition-opacity duration-200" 
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-85" />
-                    <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-slate-950/80 text-cyan-300 border border-cyan-500/30 backdrop-blur-md">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b101e] via-[#0b101e]/25 to-transparent opacity-90" />
+                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-semibold bg-[#050811]/90 text-sky-300 border border-white/[0.12] backdrop-blur-md">
                       Live Preview
                     </span>
                   </div>
@@ -417,12 +417,12 @@ export default function PortfolioShowcase() {
                 <div className="p-5 pb-3">
                   <div className="flex justify-between items-center mb-3">
                     <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
-                      <span className="text-[10px] font-mono tracking-wider text-cyan-400 bg-cyan-950/50 border border-cyan-500/20 px-2 py-0.5 rounded uppercase">
+                      <span className="text-[10px] font-mono font-semibold tracking-wider text-sky-300 bg-sky-500/10 border border-sky-400/20 px-2 py-0.5 rounded-md uppercase">
                         {project.categoryLabel}
                       </span>
                       {project.commits && (
-                        <span className="inline-flex items-center space-x-1 text-[10px] font-mono text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/20">
-                          <GitCommit className="w-2.5 h-2.5 text-cyan-400" />
+                        <span className="inline-flex items-center space-x-1 text-[10px] font-mono tabular-nums text-slate-300 bg-white/[0.04] px-2 py-0.5 rounded-md border border-white/[0.08]">
+                          <GitCommit className="w-2.5 h-2.5 text-sky-400" />
                           <span>{project.commits} commits</span>
                         </span>
                       )}
@@ -432,7 +432,7 @@ export default function PortfolioShowcase() {
                         href={project.githubUrl} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-lg bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-white transition-colors"
+                        className="p-1.5 rounded-lg bg-[#050811]/80 border border-white/[0.08] text-slate-300 hover:text-white hover:border-sky-400/50 transition-colors"
                         title="View Code on GitHub"
                       >
                         <Github className="w-3.5 h-3.5" />
@@ -440,9 +440,9 @@ export default function PortfolioShowcase() {
                       {project.demoUrl && project.demoUrl !== '#' ? (
                         <a 
                           href={project.demoUrl} 
-                          target="_blank"
+                          target="_blank" 
                           rel="noopener noreferrer"
-                          className="p-1.5 rounded-lg bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-cyan-400 transition-colors"
+                          className="p-1.5 rounded-lg bg-[#050811]/80 border border-white/[0.08] text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors"
                           title="Live Demo"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -450,7 +450,7 @@ export default function PortfolioShowcase() {
                       ) : (
                         <button
                           onClick={() => setActiveModalProject(project)}
-                          className="p-1.5 rounded-lg bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-[#050811]/80 border border-white/[0.08] text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer"
                           title="View Technical Case Study & Architecture"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -459,23 +459,23 @@ export default function PortfolioShowcase() {
                     </div>
                   </div>
 
-                  <h3 className="text-white text-base font-bold group-hover:text-cyan-400 transition-colors duration-300 line-clamp-1">
+                  <h3 className="font-display text-white text-base font-bold group-hover:text-sky-300 transition-colors duration-200 line-clamp-1">
                     {project.title}
                   </h3>
                   
-                  <p className="text-purple-300 text-[11px] font-medium mt-1 line-clamp-1">
+                  <p className="text-sky-400/90 text-[11px] font-medium mt-1 line-clamp-1 font-mono">
                     {project.tagline}
                   </p>
 
-                  <p className="text-slate-400 text-xs mt-2 leading-relaxed h-14 overflow-hidden text-ellipsis line-clamp-3">
+                  <p className="text-slate-300 text-xs mt-2 leading-relaxed line-clamp-3 min-h-[3.25rem]">
                     {project.description}
                   </p>
 
                   {/* Bullet features */}
-                  <ul className="mt-3 space-y-1 border-t border-slate-800/50 pt-3">
+                  <ul className="mt-3 space-y-1 border-t border-white/[0.06] pt-3">
                     {project.features.slice(0, 2).map((f, fIdx) => (
-                      <li key={fIdx} className="text-[11px] text-slate-400 flex items-center">
-                        <CheckCircle className="w-3 h-3 text-cyan-400 mr-1.5 shrink-0" />
+                      <li key={fIdx} className="text-[11px] text-slate-300 flex items-center">
+                        <CheckCircle className="w-3 h-3 text-sky-400 mr-1.5 shrink-0" />
                         <span className="truncate">{f}</span>
                       </li>
                     ))}
@@ -483,12 +483,12 @@ export default function PortfolioShowcase() {
                 </div>
 
                 {/* Tech tags & Case Study trigger button */}
-                <div className="p-5 pt-3 bg-slate-950/40 border-t border-slate-800/60">
+                <div className="p-5 pt-3 bg-[#050811]/60 border-t border-white/[0.06]">
                   <div className="flex flex-wrap gap-1 mb-3">
                     {project.tech.slice(0, 4).map(t => (
                       <span 
                         key={t}
-                        className="text-[10px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800"
+                        className="text-[10px] font-mono text-slate-300 bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.08]"
                       >
                         {t}
                       </span>
@@ -497,10 +497,10 @@ export default function PortfolioShowcase() {
 
                   <button
                     onClick={() => setActiveModalProject(project)}
-                    className="w-full py-2 rounded-xl bg-slate-800/80 hover:bg-gradient-to-r hover:from-purple-600 hover:to-cyan-500 text-slate-200 hover:text-white text-xs font-semibold transition-all duration-300 flex items-center justify-center space-x-1.5 cursor-pointer group-hover:border-transparent"
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:brightness-110 text-slate-950 text-xs font-bold transition-all duration-200 flex items-center justify-center space-x-1.5 cursor-pointer"
                   >
                     <span>View Full Case Study</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
                   </button>
                 </div>
               </motion.div>
@@ -512,25 +512,22 @@ export default function PortfolioShowcase() {
             LIVE GITHUB REPOSITORIES & SOURCE CODE ECOSYSTEM (@Fahadthecopy)
            ========================================================================= */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-20 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-purple-500/30 backdrop-blur-md relative overflow-hidden"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.25 }}
+          className="mt-14 sm:mt-20 p-5 sm:p-8 rounded-3xl bg-[#0b101e]/95 border border-white/[0.08] backdrop-blur-xl relative overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
         >
-          <div className="absolute -top-24 -right-24 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
           {/* Hub Header */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.06] relative z-10">
             <div>
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-500/40 text-cyan-400 text-xs font-mono mb-2">
-                <Github className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-sky-300 text-xs font-mono mb-2">
+                <Github className="w-3.5 h-3.5 text-sky-400" />
                 <span>Active Repositories • @{GITHUB_USERNAME}</span>
               </div>
-              <h3 className="text-white text-2xl sm:text-3xl font-bold tracking-tight">
-                Live GitHub <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Repositories & Codebases</span>
+              <h3 className="font-display text-white text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Live GitHub <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Repositories & Codebases</span>
               </h3>
-              <p className="text-slate-400 text-xs sm:text-sm mt-1 max-w-xl">
+              <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
                 Real active open-source projects crafted in TypeScript and modern HTML, with live commits on September 7. Inspect code or clone locally.
               </p>
             </div>
@@ -540,29 +537,29 @@ export default function PortfolioShowcase() {
                 href={GITHUB_PROFILE_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-md hover:scale-105 transition-all flex items-center space-x-2"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-xs hover:brightness-110 transition-all flex items-center space-x-2 shrink-0"
               >
-                <Github className="w-4 h-4" />
+                <Github className="w-4 h-4 text-slate-950" />
                 <span>Visit GitHub Profile</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                <ExternalLink className="w-3.5 h-3.5 text-slate-950 opacity-80" />
               </a>
             </div>
           </div>
 
           {/* Quick Stats Pill Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 relative z-10">
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center space-x-3">
-              <div className="p-2 rounded-lg bg-purple-950/50 text-purple-400">
+          <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-4 gap-3 my-6 relative z-10">
+            <div className="p-3.5 rounded-2xl bg-[#050811]/80 border border-white/[0.08] flex items-center space-x-3">
+              <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-400/20">
                 <FolderGit2 className="w-4 h-4" />
               </div>
               <div>
                 <div className="text-xs text-slate-400 font-mono">Public Repos</div>
-                <div className="text-sm font-bold text-white">7 Repositories</div>
+                <div className="text-sm font-bold text-white tabular-nums">7 Repositories</div>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center space-x-3">
-              <div className="p-2 rounded-lg bg-cyan-950/50 text-cyan-400">
+            <div className="p-3.5 rounded-2xl bg-[#050811]/80 border border-white/[0.08] flex items-center space-x-3">
+              <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-400/20">
                 <Code className="w-4 h-4" />
               </div>
               <div>
@@ -571,8 +568,8 @@ export default function PortfolioShowcase() {
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center space-x-3">
-              <div className="p-2 rounded-lg bg-emerald-950/50 text-emerald-400">
+            <div className="p-3.5 rounded-2xl bg-[#050811]/80 border border-white/[0.08] flex items-center space-x-3">
+              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-400/20">
                 <GitCommit className="w-4 h-4" />
               </div>
               <div>
@@ -581,8 +578,8 @@ export default function PortfolioShowcase() {
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center space-x-3">
-              <div className="p-2 rounded-lg bg-blue-950/50 text-blue-400">
+            <div className="p-3.5 rounded-2xl bg-[#050811]/80 border border-white/[0.08] flex items-center space-x-3">
+              <div className="p-2 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-400/20">
                 <GitBranch className="w-4 h-4" />
               </div>
               <div>
@@ -597,19 +594,19 @@ export default function PortfolioShowcase() {
             {githubRepositories.map((repo) => (
               <div 
                 key={repo.id}
-                className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 hover:border-purple-500/50 hover:bg-slate-950 transition-all flex flex-col justify-between group"
+                className="p-4 sm:p-5 rounded-2xl bg-[#050811]/85 border border-white/[0.08] hover:border-sky-400/35 hover:bg-[#0a1020] transition-colors duration-200 flex flex-col justify-between group min-w-0"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center space-x-2">
-                      <Github className="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition-colors" />
-                      <span className="text-xs font-mono font-bold text-white group-hover:text-cyan-400 transition-colors truncate max-w-[170px]">
+                    <div className="flex items-center space-x-2 min-w-0 flex-1">
+                      <Github className="w-4 h-4 text-sky-400 group-hover:text-sky-300 transition-colors shrink-0" />
+                      <span className="text-xs font-mono font-bold text-white group-hover:text-sky-300 transition-colors truncate">
                         {repo.name}
                       </span>
                     </div>
 
                     <div className="flex items-center space-x-1.5 shrink-0">
-                      <span className="inline-flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
+                      <span className="inline-flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-slate-300">
                         <span 
                           className="w-2 h-2 rounded-full inline-block mr-1"
                           style={{ backgroundColor: repo.languageColor }}
@@ -619,25 +616,25 @@ export default function PortfolioShowcase() {
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2 mb-3">
+                  <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2 mb-3">
                     {repo.description}
                   </p>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 border-t border-slate-800/60 pt-2 mb-3">
-                    <span className="flex items-center text-purple-300">
-                      <GitCommit className="w-3 h-3 text-cyan-400 mr-1" />
+                  <div className="flex items-center justify-between text-[10px] font-mono tabular-nums text-slate-400 border-t border-white/[0.06] pt-2 mb-3">
+                    <span className="flex items-center text-sky-300">
+                      <GitCommit className="w-3 h-3 text-sky-400 mr-1" />
                       {repo.commits} commits ({repo.lastContribution})
                     </span>
-                    <span className="text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded">
+                    <span className="text-slate-300 bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.08]">
                       {repo.category}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 pt-1 border-t border-slate-900">
+                <div className="flex items-center gap-2 pt-2 border-t border-white/[0.06]">
                   <button
                     onClick={() => handleCopyClone(repo.cloneUrl, repo.id)}
-                    className="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-[10px] font-mono transition-colors flex items-center justify-center space-x-1.5 border border-slate-800 cursor-pointer"
+                    className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#0b101e] hover:bg-white/[0.06] text-slate-300 hover:text-white text-[10px] font-mono transition-colors flex items-center justify-center space-x-1.5 border border-white/[0.08] hover:border-sky-400/40 cursor-pointer"
                     title={`git clone ${repo.cloneUrl}`}
                   >
                     {copiedRepoId === repo.id ? (
@@ -647,7 +644,7 @@ export default function PortfolioShowcase() {
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3 h-3 text-slate-400" />
+                        <Copy className="w-3 h-3 text-sky-400" />
                         <span>Copy Clone</span>
                       </>
                     )}
@@ -657,7 +654,7 @@ export default function PortfolioShowcase() {
                     href={repo.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="py-1.5 px-3 rounded-lg bg-purple-950/40 hover:bg-purple-900/60 text-cyan-300 hover:text-cyan-200 text-[10px] font-semibold transition-colors flex items-center justify-center space-x-1 border border-purple-500/30"
+                    className="py-1.5 px-3 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 hover:text-white text-[10px] font-semibold transition-colors flex items-center justify-center space-x-1 border border-sky-400/30"
                   >
                     <span>GitHub</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -668,15 +665,15 @@ export default function PortfolioShowcase() {
           </div>
 
           {/* Terminal Helper Snippet */}
-          <div className="mt-6 p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
-            <div className="flex items-center space-x-2 truncate">
-              <span className="text-cyan-400 font-bold">$</span>
-              <span className="text-slate-400">Quick Clone:</span>
-              <span className="text-purple-300 select-all truncate">git clone https://github.com/Fahadthecopy/AI-Smart-Notebook.git</span>
+          <div className="mt-6 p-3.5 sm:p-4 rounded-xl bg-[#050811] border border-white/[0.08] text-xs font-mono text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
+            <div className="flex items-center space-x-2 min-w-0 flex-1 overflow-hidden">
+              <span className="text-sky-400 font-bold shrink-0">$</span>
+              <span className="text-slate-400 shrink-0">Quick Clone:</span>
+              <span className="text-indigo-300 select-all truncate">git clone https://github.com/Fahadthecopy/AI-Smart-Notebook.git</span>
             </div>
             <button
               onClick={() => handleCopyClone('https://github.com/Fahadthecopy/AI-Smart-Notebook.git', 'quick-clone')}
-              className="px-3 py-1 rounded bg-slate-900 hover:bg-slate-800 text-[11px] text-cyan-300 font-sans font-medium transition-colors border border-slate-800 shrink-0 cursor-pointer flex items-center space-x-1"
+              className="px-3 py-1.5 rounded-lg bg-[#0b101e] hover:bg-white/[0.06] text-[11px] text-sky-300 font-sans font-medium transition-colors border border-white/[0.08] shrink-0 cursor-pointer flex items-center space-x-1"
             >
               {copiedRepoId === 'quick-clone' ? (
                 <>
@@ -695,33 +692,31 @@ export default function PortfolioShowcase() {
 
         {/* Custom Development Promotion Panel */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-16 p-8 rounded-3xl bg-slate-900/40 border border-purple-500/20 backdrop-blur-md relative overflow-hidden"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.25 }}
+          className="mt-12 sm:mt-16 p-5 sm:p-8 rounded-3xl bg-[#0b101e]/90 border border-white/[0.08] backdrop-blur-xl relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-          
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950/30 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-sky-400 text-xs font-mono">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Ready for Fiverr Orders & Upwork Contracts</span>
               </div>
-              <h3 className="text-white text-xl sm:text-2xl font-bold tracking-tight">
+              <h3 className="font-display text-white text-xl sm:text-2xl font-bold tracking-tight">
                 Need a Custom Version of Any Project Above?
               </h3>
               <p className="text-slate-400 text-sm leading-relaxed">
                 Whether you need a full-featured e-commerce shop, a custom PHP & MySQL dashboard, a high-converting landing page, or technical SEO optimization, I build cleanly structured, fast, and secure solutions tailored to your exact business goals.
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 {[
                   'Business Websites', 'E-Commerce Stores', 'PHP/MySQL CRUD', 'Admin Dashboards',
                   'REST APIs', 'Technical SEO', 'Landing Pages', 'Full-Stack SaaS'
                 ].map(item => (
                   <div key={item} className="flex items-center space-x-1.5 text-xs text-slate-300">
-                    <CheckCircle className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <CheckCircle className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                     <span className="truncate">{item}</span>
                   </div>
                 ))}
@@ -731,7 +726,7 @@ export default function PortfolioShowcase() {
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-start lg:justify-end">
               <button
                 onClick={handleScrollToContact}
-                className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-md hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:scale-105 transition-all duration-300 w-full cursor-pointer flex items-center justify-center space-x-2"
+                className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-xs hover:brightness-110 transition-all duration-200 w-full cursor-pointer flex items-center justify-center space-x-2"
               >
                 <Wrench className="w-4 h-4" />
                 <span>Request a Custom Quote</span>
@@ -741,7 +736,7 @@ export default function PortfolioShowcase() {
                 href="https://wa.me/923000610586"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-green-500/50 font-semibold text-xs transition-all duration-300 w-full flex items-center justify-center space-x-2"
+                className="px-6 py-3 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-300 hover:text-white hover:border-emerald-400/50 font-semibold text-xs transition-all duration-200 w-full flex items-center justify-center space-x-2"
               >
                 <span>Discuss on WhatsApp (03000610586)</span>
               </a>
@@ -753,37 +748,38 @@ export default function PortfolioShowcase() {
       {/* Case Study Modal */}
       <AnimatePresence>
         {activeModalProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050811]/85 backdrop-blur-md">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900 border border-purple-500/30 p-6 sm:p-8 shadow-2xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b101e] border border-white/[0.12] p-4 sm:p-8 shadow-2xl"
             >
               {/* Close button */}
               <button
                 onClick={() => setActiveModalProject(null)}
-                className="absolute top-5 right-5 p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="absolute top-5 right-5 p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Modal Header */}
               <div className="mb-6 pr-8">
-                <span className="text-[10px] font-mono tracking-widest text-cyan-400 bg-cyan-950/50 border border-cyan-500/20 px-2.5 py-1 rounded uppercase">
+                <span className="text-[10px] font-mono tracking-widest text-sky-400 bg-sky-500/10 border border-sky-400/20 px-2.5 py-1 rounded uppercase">
                   {activeModalProject.categoryLabel} Case Study
                 </span>
-                <h3 className="text-white text-2xl font-bold mt-2">
+                <h3 className="font-display text-white text-2xl font-bold mt-2">
                   {activeModalProject.title}
                 </h3>
-                <p className="text-purple-300 text-xs sm:text-sm mt-1">
+                <p className="text-indigo-300 text-xs sm:text-sm mt-1">
                   {activeModalProject.tagline}
                 </p>
               </div>
 
               {/* Modal Image Preview */}
               {activeModalProject.imageUrl && (
-                <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-slate-950 border border-slate-800">
+                <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-[#050811] border border-white/[0.08]">
                   <img 
                     src={activeModalProject.imageUrl} 
                     alt={activeModalProject.title} 
@@ -794,7 +790,7 @@ export default function PortfolioShowcase() {
 
               {/* Problem & Solution */}
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
+                <div className="p-4 rounded-2xl bg-[#050811]/70 border border-white/[0.08]">
                   <h4 className="text-xs font-mono uppercase text-red-400 font-bold mb-1">
                     The Challenge / Client Requirement:
                   </h4>
@@ -803,7 +799,7 @@ export default function PortfolioShowcase() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
+                <div className="p-4 rounded-2xl bg-[#050811]/70 border border-white/[0.08]">
                   <h4 className="text-xs font-mono uppercase text-emerald-400 font-bold mb-1">
                     Technical Solution Delivered:
                   </h4>
@@ -816,13 +812,13 @@ export default function PortfolioShowcase() {
               {/* Highlights & Deliverables */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div>
-                  <h4 className="text-xs font-mono uppercase text-cyan-400 font-bold mb-2">
+                  <h4 className="text-xs font-mono uppercase text-sky-400 font-bold mb-2">
                     Key Achievements:
                   </h4>
                   <ul className="space-y-1.5">
                     {activeModalProject.caseStudy.highlights.map((h, i) => (
                       <li key={i} className="text-xs text-slate-300 flex items-start">
-                        <CheckCircle className="w-3.5 h-3.5 text-cyan-400 mr-2 mt-0.5 shrink-0" />
+                        <CheckCircle className="w-3.5 h-3.5 text-sky-400 mr-2 mt-0.5 shrink-0" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -830,13 +826,13 @@ export default function PortfolioShowcase() {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-mono uppercase text-purple-400 font-bold mb-2">
+                  <h4 className="text-xs font-mono uppercase text-indigo-400 font-bold mb-2">
                     Delivered Artifacts:
                   </h4>
                   <ul className="space-y-1.5">
                     {activeModalProject.caseStudy.deliverables.map((d, i) => (
                       <li key={i} className="text-xs text-slate-300 flex items-start">
-                        <Zap className="w-3.5 h-3.5 text-purple-400 mr-2 mt-0.5 shrink-0" />
+                        <Zap className="w-3.5 h-3.5 text-indigo-400 mr-2 mt-0.5 shrink-0" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -851,7 +847,7 @@ export default function PortfolioShowcase() {
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {activeModalProject.tech.map(t => (
-                    <span key={t} className="text-xs font-mono text-cyan-300 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">
+                    <span key={t} className="text-xs font-mono text-sky-300 bg-[#050811] px-2.5 py-1 rounded-lg border border-white/[0.08]">
                       {t}
                     </span>
                   ))}
@@ -859,10 +855,10 @@ export default function PortfolioShowcase() {
               </div>
 
               {/* Modal Actions */}
-              <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
+              <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={handleScrollToContact}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-lg hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all cursor-pointer flex items-center justify-center space-x-2"
+                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-xs hover:brightness-110 transition-all cursor-pointer flex items-center justify-center space-x-2"
                 >
                   <Wrench className="w-4 h-4" />
                   <span>Hire Me for a Similar Project</span>
@@ -872,7 +868,7 @@ export default function PortfolioShowcase() {
                   href={activeModalProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3 px-5 rounded-xl bg-slate-800 text-slate-200 hover:text-white text-xs font-semibold transition-colors flex items-center justify-center space-x-2"
+                  className="py-3 px-5 rounded-xl bg-[#050811] border border-white/[0.08] text-slate-200 hover:text-white hover:border-white/[0.18] text-xs font-semibold transition-colors flex items-center justify-center space-x-2"
                 >
                   <Github className="w-4 h-4" />
                   <span>View GitHub Code</span>

@@ -7,14 +7,12 @@ import React, { useState } from 'react';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import DashboardView from './components/DashboardView';
 import PlexusBackground from './components/PlexusBackground';
+import Floating3DObjects from './components/Floating3DObjects';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ClientFocusedServices from './components/ClientFocusedServices';
-import WebsiteErrorDiagnostics from './components/WebsiteErrorDiagnostics';
-import WebsiteAuditSuite from './components/WebsiteAuditSuite';
 import WhatsAppChannelFloating from './components/WhatsAppChannelFloating';
 import PortfolioShowcase from './components/PortfolioShowcase';
-import PricingPlans from './components/PricingPlans';
 import About from './components/About';
 import Skills from './components/Skills';
 import ExperienceTimeline from './components/ExperienceTimeline';
@@ -41,44 +39,47 @@ function AppContent() {
   } = useTheme();
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${
-      theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-[#070a13] text-white'
+    <div className={`min-h-screen overflow-x-clip transition-colors duration-200 ${
+      theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-[#050811] text-white'
     }`}>
       {/* Floating Bottom Quick Bar: View Switcher & Theme/Background Studio */}
-      <div className="fixed bottom-5 left-5 z-50 flex items-center bg-slate-900/90 backdrop-blur-md border border-purple-500/30 p-1.5 rounded-2xl shadow-2xl space-x-1.5">
+      <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-50 flex items-center bg-[#0b101e]/95 backdrop-blur-xl border border-white/[0.1] p-1 sm:p-1.5 rounded-2xl shadow-xl space-x-0.5 sm:space-x-1.5 max-w-[calc(100vw-5.5rem)]">
         <button
           onClick={() => setViewMode('dashboard')}
-          className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap ${
             viewMode === 'dashboard'
-              ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-sky-500 text-slate-950 shadow-sm'
+              : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
           }`}
         >
-          <LayoutDashboard className="w-3.5 h-3.5" />
-          <span>Solution Engine</span>
+          <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
+          <span className="hidden sm:inline">Solution Engine</span>
+          <span className="sm:hidden">Engine</span>
         </button>
 
         <button
           onClick={() => setViewMode('public')}
-          className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap ${
             viewMode === 'public'
-              ? 'bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-md shadow-purple-600/30'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-sky-500 text-slate-950 shadow-sm'
+              : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
           }`}
         >
-          <Globe className="w-3.5 h-3.5" />
-          <span>Public Website</span>
+          <Globe className="w-3.5 h-3.5 shrink-0" />
+          <span className="hidden sm:inline">Public Website</span>
+          <span className="sm:hidden">Website</span>
         </button>
 
-        <div className="h-4 w-px bg-slate-700 mx-0.5" />
+        <div className="h-4 w-px bg-white/[0.1] mx-0.5" />
 
         {/* Dedicated Background / Theme Studio Trigger */}
         <button
           onClick={() => setIsBackgroundModalOpen(true)}
           title="Background & Theme Studio"
-          className="flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/80 border border-purple-500/40 text-purple-300 text-xs font-semibold transition-all cursor-pointer"
+          aria-label="Background & Theme Studio"
+          className="flex items-center space-x-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.18] text-sky-300 text-[11px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap"
         >
-          <Palette className="w-3.5 h-3.5 text-cyan-400" />
+          <Palette className="w-3.5 h-3.5 text-sky-400 shrink-0" />
           <span className="hidden sm:inline">Change BG</span>
         </button>
       </div>
@@ -87,19 +88,29 @@ function AppContent() {
         <DashboardView 
           onSwitchToPublic={() => setViewMode('public')} 
           onNavigateToSection={(id) => {
+            const isServiceShortcut = id.startsWith('service:');
+            const serviceId = isServiceShortcut ? id.replace('service:', '') : null;
+            if (serviceId) {
+              window.sessionStorage.setItem('pendingActiveService', serviceId);
+            }
             setViewMode('public');
             setTimeout(() => {
-              const el = document.getElementById(id);
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }, 100);
+              if (serviceId) {
+                window.dispatchEvent(new CustomEvent('activateService', { detail: serviceId }));
+              }
+              const targetEl = document.getElementById(isServiceShortcut ? 'services' : id);
+              if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+            }, 120);
           }}
         />
       ) : (
-        <div className={`relative min-h-screen font-sans overflow-x-hidden antialiased ${
-          theme === 'light' ? 'text-slate-900 bg-slate-50/50' : 'text-white bg-slate-950'
+        <div className={`relative min-h-screen font-sans overflow-x-clip antialiased ${
+          theme === 'light' ? 'text-slate-900 bg-slate-50/50' : 'text-white bg-[#050811]'
         }`}>
           {/* Dynamic canvas background honoring chosen theme and background style */}
           <PlexusBackground theme={theme} backgroundStyle={backgroundStyle} />
+          {/* Ambient studio lighting */}
+          <Floating3DObjects />
 
           {/* Global Navigation */}
           <Navbar onOpenDashboard={() => setViewMode('dashboard')} />
@@ -108,21 +119,12 @@ function AppContent() {
           <Hero />
 
           {/* Content layout wrapper */}
-          <main className="relative z-10 space-y-4">
-            {/* Client-Focused 5-Pillar Services & Diagnostic Hub */}
+          <main className="relative z-10">
+            {/* Client-Focused 6-Service Single Dynamic Container & Collapsed Global FAQ */}
             <ClientFocusedServices />
 
-            {/* Apex Web Diagnostics & Instant Website Error Fixing Section */}
-            <WebsiteErrorDiagnostics />
-
-            {/* Complete Website Error & Technical SEO Audit Suite */}
-            <WebsiteAuditSuite />
-
-            {/* 8 Flagship Portfolio Projects & Interactive Case Studies */}
+            {/* Flagship Portfolio Projects & Interactive Case Studies */}
             <PortfolioShowcase />
-
-            {/* Pricing Packages & 4 Core Fiverr Gigs */}
-            <PricingPlans />
 
             {/* Biography */}
             <About />
@@ -151,16 +153,18 @@ function AppContent() {
       {/* Global Background & Theme Customizer Modal */}
       <AnimatePresence>
         {isBackgroundModalOpen && (
-          <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="w-full max-w-2xl bg-[#0c101d] border border-cyan-500/40 rounded-3xl shadow-2xl overflow-hidden relative"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#0b101e] border border-white/[0.1] rounded-3xl shadow-2xl relative"
             >
               <button
                 onClick={() => setIsBackgroundModalOpen(false)}
-                className="absolute top-4 right-4 p-2 rounded-xl bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800 z-10 cursor-pointer"
+                aria-label="Close Background Studio"
+                className="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.05] text-slate-400 hover:text-white border border-white/[0.08] z-10 cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

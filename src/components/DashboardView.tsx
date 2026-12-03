@@ -501,8 +501,8 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
               <div className="text-[10px] text-slate-400 truncate font-medium">
                 Full-Stack & SEO Expert
               </div>
-              <div className="flex items-center space-x-1 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="flex items-center space-x-1.5 mt-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 <span className="text-[9px] font-mono text-emerald-500 font-semibold">Online & Available</span>
               </div>
             </div>
@@ -530,7 +530,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   }`}
                 >
                   <div className="flex items-center space-x-2.5 truncate">
-                    <Icon className={`w-4 h-4 transition-transform group-hover:scale-110 shrink-0 ${
+                    <Icon className={`w-4 h-4 transition-colors duration-200 shrink-0 ${
                       isActive ? 'text-cyan-400' : 'text-slate-400 group-hover:text-purple-400'
                     }`} />
                     <span className="truncate">{item.label}</span>
@@ -588,37 +588,38 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         
         {/* TOP HEADER */}
-        <header className={`h-16 border-b px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-20 backdrop-blur-md transition-colors ${
+        <header className={`h-16 border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sticky top-0 z-20 backdrop-blur-md transition-colors ${
           theme === 'light' ? 'bg-white/90 border-slate-200' : 'bg-[#090d1a]/85 border-slate-800/80'
         }`}>
           
           {/* Mobile Menu Hamburger + Search Bar */}
-          <div className="flex items-center space-x-3 w-full max-w-md">
+          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 max-w-md">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300"
+              aria-label="Toggle dashboard navigation"
+              className="lg:hidden p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 shrink-0 cursor-pointer"
             >
               <Sliders className="w-4 h-4 text-purple-400" />
             </button>
 
             <div 
               onClick={() => setIsSearchOpen(true)}
-              className={`w-full flex items-center justify-between px-3.5 py-1.5 rounded-xl border text-xs text-slate-400 hover:border-purple-500/40 transition-colors cursor-pointer ${
+              className={`w-full min-w-0 flex items-center justify-between gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl border text-xs text-slate-400 hover:border-purple-500/40 transition-colors cursor-pointer ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#0e1424] border-slate-800'
               }`}
             >
-              <div className="flex items-center space-x-2">
-                <Search className="w-4 h-4 text-slate-400" />
-                <span>Search problems, invoices, tools...</span>
+              <div className="flex items-center space-x-2 min-w-0 flex-1">
+                <Search className="w-4 h-4 text-slate-400 shrink-0" />
+                <span className="truncate">Search problems, invoices, tools...</span>
               </div>
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-400">
+              <kbd className="hidden md:inline-block shrink-0 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-400">
                 Ctrl + K
               </kbd>
             </div>
           </div>
 
           {/* Right Header Controls */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             
             {/* View Switcher Button (To Public Website) */}
             <button
@@ -686,10 +687,22 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className={`lg:hidden border-b p-4 space-y-1 shadow-2xl z-30 ${
+              transition={{ duration: 0.2 }}
+              className={`lg:hidden border-b p-4 space-y-1 shadow-2xl z-30 max-h-[calc(100vh-4rem)] overflow-y-auto ${
                 theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#090d1a] border-slate-800'
               }`}
             >
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onSwitchToPublic();
+                }}
+                className="w-full flex items-center justify-center space-x-2 px-3 py-2.5 mb-2 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-200 hover:text-white text-xs font-semibold cursor-pointer"
+              >
+                <Eye className="w-4 h-4 text-cyan-400" />
+                <span>Switch to Public Website</span>
+              </button>
+
               {navItems.map(item => {
                 const Icon = item.icon;
                 const isActive = activeNav === item.id;
@@ -700,7 +713,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                       setActiveNav(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs cursor-pointer ${
                       isActive ? 'bg-purple-900/40 text-cyan-400 font-bold' : 'text-slate-300'
                     }`}
                   >
@@ -717,7 +730,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
         </AnimatePresence>
 
         {/* MAIN BODY CONTENT */}
-        <main className="p-4 sm:p-6 lg:p-8 space-y-6">
+        <main className="p-4 sm:p-6 lg:p-8 pb-24 sm:pb-20 space-y-6">
           
           {/* =========================================================================
               VIEW 1: MAIN DASHBOARD
@@ -726,7 +739,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
             <div className="space-y-6">
               
               {/* Top KPI Stat Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+              <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
                 {[
                   { label: 'Total Clients', value: '1,248', trend: '+12.5%', isPos: true, icon: Briefcase, color: 'text-blue-400' },
                   { label: 'Projects Completed', value: '326', trend: '+18.7%', isPos: true, icon: FolderGit2, color: 'text-emerald-400' },
@@ -738,8 +751,8 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   return (
                     <div 
                       key={idx}
-                      className={`p-4 rounded-2xl border transition-all hover:scale-[1.02] ${
-                        theme === 'light' ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#0d1222] border-slate-800/80'
+                      className={`p-4 rounded-2xl border transition-colors duration-200 ${
+                        theme === 'light' ? 'bg-white border-slate-200 shadow-sm hover:border-slate-300' : 'bg-[#0d1222] border-slate-800/80 hover:border-sky-400/35'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
@@ -774,30 +787,31 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                   {[
-                    { title: 'Web Development', count: '150+ Solved', desc: 'PHP, MySQL, APIs, HTML/JS', color: 'from-blue-600 to-indigo-600' },
-                    { title: 'Complete SEO', count: '320+ Audits', desc: 'On-page, Technical, Speed', color: 'from-emerald-600 to-teal-600' },
-                    { title: 'Blogging & Content', count: '280+ Posts', desc: 'Intent-driven SEO articles', color: 'from-purple-600 to-pink-600' },
-                    { title: 'Keyword Research', count: '200+ Packs', desc: 'Low KD, high intent search', color: 'from-amber-500 to-orange-600' },
-                    { title: 'Guest Posting', count: '180+ Placements', desc: 'DA50+ ethical outreach', color: 'from-cyan-600 to-blue-600' },
+                    { title: 'Web Development', count: 'Full-Stack & UI', desc: 'Business sites, APIs, redesigns', color: 'from-blue-600 to-indigo-600', target: 'service:web-development' },
+                    { title: 'Complete SEO', count: 'Technical & Local', desc: 'Audits, speed, schema, on-page', color: 'from-emerald-600 to-teal-600', target: 'service:complete-seo' },
+                    { title: 'Keyword Researching', count: 'Intent & Clusters', desc: 'Low KD, buyer intent matrices', color: 'from-amber-500 to-orange-600', target: 'service:keyword-researching' },
+                    { title: 'Guest Posting', count: 'Outreach & Authority', desc: 'DR/DA vetting & niche placement', color: 'from-rose-600 to-pink-600', target: 'service:guest-posting' },
+                    { title: 'SEO Blogging', count: 'Articles & Portals', desc: 'Topic planning & structured copy', color: 'from-teal-600 to-emerald-600', target: 'service:seo-blogging' },
+                    { title: 'Complete AI', count: 'Media, Web & Flows', desc: 'AI images, videos, chatbots, code', color: 'from-indigo-600 to-sky-600', target: 'service:complete-ai' }
                   ].map((srv, idx) => (
                     <div
                       key={idx}
-                      onClick={() => setActiveNav('services')}
-                      className={`p-3.5 rounded-2xl border transition-all cursor-pointer group hover:border-purple-500/50 ${
+                      onClick={() => onNavigateToSection?.(srv.target)}
+                      className={`p-3.5 rounded-2xl border transition-colors cursor-pointer group hover:border-sky-400/50 ${
                         theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0d1222] border-slate-800/80'
                       }`}
                     >
-                      <div className={`w-8 h-8 rounded-xl bg-gradient-to-tr ${srv.color} p-0.5 text-white flex items-center justify-center mb-2 shadow-md`}>
+                      <div className={`w-8 h-8 rounded-xl bg-gradient-to-tr ${srv.color} p-0.5 text-white flex items-center justify-center mb-2 shadow-sm`}>
                         <Zap className="w-4 h-4" />
                       </div>
-                      <div className={`text-xs font-bold truncate group-hover:text-cyan-400 transition-colors ${
+                      <div className={`text-xs font-bold truncate group-hover:text-sky-400 transition-colors ${
                         theme === 'light' ? 'text-slate-900' : 'text-white'
                       }`}>
                         {srv.title}
                       </div>
-                      <div className="text-[10px] text-cyan-500 font-mono font-semibold mt-0.5">{srv.count}</div>
+                      <div className="text-[10px] text-sky-400 font-mono font-semibold mt-0.5">{srv.count}</div>
                       <div className="text-[10px] text-slate-400 mt-1 line-clamp-1">{srv.desc}</div>
                     </div>
                   ))}
@@ -957,7 +971,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full min-w-[600px] text-left text-xs">
                     <thead>
                       <tr className={`border-b font-mono text-[10px] uppercase ${
                         theme === 'light' ? 'border-slate-200 text-slate-500' : 'border-slate-800 text-slate-400'
@@ -1026,7 +1040,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+                <div className="grid grid-cols-2 min-[425px]:grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
                   {workingProcessSteps.map((st, sIdx) => (
                     <div 
                       key={sIdx}
@@ -1065,7 +1079,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
 
                 <button
                   onClick={() => setActiveModal('problem')}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs flex items-center space-x-2 shadow-lg shadow-purple-500/20 hover:scale-105 transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:brightness-105 text-white font-bold text-xs flex items-center space-x-2 shadow-md transition-all duration-200 cursor-pointer w-fit"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Register New Problem</span>
@@ -1147,7 +1161,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full min-w-[600px] text-left text-xs">
                       <thead>
                         <tr className="border-b border-slate-800 text-slate-400 font-mono text-[10px] uppercase">
                           <th className="pb-3">Problem Title</th>
@@ -1251,19 +1265,19 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
 
                 <div className="flex flex-wrap gap-2 shrink-0">
                   <button
-                    onClick={() => onNavigateToSection ? onNavigateToSection('error-fix-images') : onSwitchToPublic()}
-                    className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md hover:scale-105 transition-transform cursor-pointer"
+                    onClick={() => onNavigateToSection ? onNavigateToSection('portfolio') : onSwitchToPublic()}
+                    className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-105 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md transition-all duration-200 cursor-pointer"
                   >
                     <ImageIcon className="w-4 h-4" />
-                    <span>Error Fix Images & Proof</span>
+                    <span>Project Proof & Case Studies</span>
                   </button>
 
                   <button
-                    onClick={() => onNavigateToSection ? onNavigateToSection('diagnostics') : onSwitchToPublic()}
-                    className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md hover:scale-105 transition-transform cursor-pointer"
+                    onClick={() => onNavigateToSection ? onNavigateToSection('service:web-development') : onSwitchToPublic()}
+                    className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:brightness-105 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md transition-all duration-200 cursor-pointer"
                   >
                     <Activity className="w-4 h-4" />
-                    <span>Apex Diagnostics Desk</span>
+                    <span>Web Diagnostics Desk</span>
                   </button>
                 </div>
               </div>
@@ -1320,7 +1334,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                     <label className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2 block">
                       2. Select Your Tech Stack
                     </label>
-                    <div className="grid grid-cols-3 gap-2 text-xs font-mono">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono">
                       {['PHP / MySQL', 'Laravel / Blade', 'React / Node.js', 'WordPress / WooCommerce', 'Static HTML/CSS', 'Custom API'].map(tech => (
                         <button
                           key={tech}
@@ -1416,7 +1430,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                 theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0d1222] border-slate-800'
               }`}>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full min-w-[600px] text-left text-xs">
                     <thead>
                       <tr className="border-b border-slate-800 text-slate-400 font-mono text-[10px] uppercase">
                         <th className="pb-3">Invoice #</th>
@@ -1542,7 +1556,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
 
                   <div>
                     <label className="text-[11px] font-mono text-slate-400 block mb-1">Target Keyword</label>
-                    <div className="flex space-x-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="text"
                         value={seoKeywordInput}
@@ -1551,14 +1565,14 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                       />
                       <button 
                         onClick={() => triggerToast(`Analyzed keyword: "${seoKeywordInput}" - KD: 24 (Low), Intent: Commercial/Transactional`)}
-                        className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold shrink-0"
+                        className="px-4 py-2.5 sm:py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition-colors cursor-pointer"
                       >
                         Analyze
                       </button>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2.5 pt-2 font-mono">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 font-mono">
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-center">
                       <span className="text-[10px] text-slate-400 block">Keyword Difficulty</span>
                       <span className="text-base font-bold text-emerald-400">24 / 100 (Easy)</span>
@@ -1613,7 +1627,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
 
                   <div className="space-y-2">
                     <label className="text-xs font-mono text-slate-400">Active Theme Mode</label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {[
                         { id: 'dark', label: 'Dark Mode', icon: Moon },
                         { id: 'light', label: 'Light Mode', icon: Sun },
@@ -1622,7 +1636,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                         <button
                           key={t.id}
                           onClick={() => setTheme(t.id as any)}
-                          className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer transition-all ${
+                          className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer transition-colors duration-200 ${
                             theme === t.id
                               ? 'bg-blue-600 text-white border-blue-500 shadow-md'
                               : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
@@ -1637,7 +1651,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
 
                   <div className="pt-3 border-t border-slate-800 space-y-2">
                     <label className="text-xs font-mono text-slate-400">Canvas Particle Background Style</label>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {[
                         { id: 'deep_space', label: 'Deep Space Studio' },
                         { id: 'plexus_matrix', label: 'Dynamic 60fps Plexus' },
@@ -1652,7 +1666,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                             setBackgroundStyle(bg.id as any);
                             triggerToast(`Background changed to ${bg.label}`);
                           }}
-                          className={`p-2.5 rounded-xl border text-left text-xs font-semibold cursor-pointer transition-all ${
+                          className={`p-2.5 rounded-xl border text-left text-xs font-semibold cursor-pointer transition-colors duration-200 ${
                             backgroundStyle === bg.id
                               ? 'bg-purple-950/60 border-purple-400 text-purple-300 ring-1 ring-purple-400/40'
                               : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
@@ -1666,7 +1680,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                 </div>
 
                 {/* 2. Portrait Photo Background Changer */}
-                <div className={`p-6 rounded-2xl border space-y-4 ${
+                <div className={`p-5 sm:p-6 rounded-2xl border space-y-4 ${
                   theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0d1222] border-slate-800'
                 }`}>
                   <div className="flex items-center space-x-2 text-purple-400 text-xs font-mono font-bold">
@@ -1674,16 +1688,16 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                     <span>Fahad Portrait Photo Style</span>
                   </div>
 
-                  <div className="flex items-center space-x-4 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div className="flex flex-wrap items-center gap-4 p-3 rounded-xl bg-slate-950 border border-slate-800">
                     <img 
                       src={currentPortraitUrl} 
                       alt="Fahad" 
-                      className="w-16 h-16 rounded-full object-cover border-2 border-cyan-400 shadow-md"
+                      className="w-16 h-16 rounded-full object-cover border-2 border-cyan-400 shadow-md shrink-0"
                       referrerPolicy="no-referrer"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-xs font-bold text-white">Active Avatar</div>
-                      <div className="text-[10px] text-slate-400 font-mono mt-0.5">Style: {portraitStyle}</div>
+                      <div className="text-[10px] text-slate-400 font-mono mt-0.5 break-all">Style: {portraitStyle}</div>
                       <button
                         onClick={() => setIsBackgroundModalOpen(true)}
                         className="mt-1 text-xs text-cyan-400 font-mono hover:underline cursor-pointer"
@@ -1695,9 +1709,9 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
 
                   <div className="pt-2 space-y-2">
                     <label className="text-xs font-mono text-slate-400">Direct Contact Details</label>
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono space-y-1 text-slate-300">
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono space-y-1 text-slate-300 break-words">
                       <div>WhatsApp / Phone: <span className="text-emerald-400">03000610586 (+923000610586)</span></div>
-                      <div>Email: <span className="text-cyan-400">fahad456677gg@gmail.com</span></div>
+                      <div className="break-all">Email: <span className="text-cyan-400">fahad456677gg@gmail.com</span></div>
                       <div>Location: <span className="text-purple-400">Pakistan (Remote Global)</span></div>
                     </div>
                   </div>
@@ -1713,7 +1727,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
           {activeNav === 'projects' && (
             <div className="space-y-6">
               {/* Header Banner */}
-              <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-md ${
+              <div className={`p-5 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-md ${
                 theme === 'light' 
                   ? 'bg-gradient-to-r from-purple-50 via-white to-cyan-50 border-purple-200 shadow-sm' 
                   : 'bg-gradient-to-r from-purple-950/40 via-slate-900/60 to-cyan-950/40 border-purple-500/30 shadow-xl'
@@ -1738,7 +1752,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                       href={GITHUB_PROFILE_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-semibold border border-slate-700 hover:border-cyan-500/50 transition-all flex items-center space-x-2"
+                      className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-semibold border border-slate-700 hover:border-cyan-500/50 transition-colors duration-200 flex items-center space-x-2"
                     >
                       <Github className="w-4 h-4 text-cyan-400" />
                       <span>github.com/{GITHUB_USERNAME}</span>
@@ -1747,7 +1761,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
 
                     <button
                       onClick={onSwitchToPublic}
-                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-md hover:scale-105 transition-all flex items-center space-x-2 cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:brightness-105 text-white font-bold text-xs shadow-md transition-all duration-200 flex items-center space-x-2 cursor-pointer"
                     >
                       <Eye className="w-4 h-4" />
                       <span>Public Portfolio View</span>
@@ -1757,7 +1771,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
               </div>
 
               {/* Metrics Ribbon */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className={`p-4 rounded-2xl border ${
                   theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0e1424] border-slate-800'
                 }`}>
@@ -1812,21 +1826,21 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
               </div>
 
               {/* Interactive Git CLI Quickstart Sandbox */}
-              <div className={`p-6 rounded-2xl border ${
+              <div className={`p-4 sm:p-6 rounded-2xl border ${
                 theme === 'light' ? 'bg-slate-900 text-white border-slate-800' : 'bg-[#090d16] border-purple-500/30'
               }`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-                  <div className="flex items-center space-x-3">
-                    <div className="p-2 rounded-xl bg-purple-950/60 border border-purple-500/30 text-cyan-400">
+                  <div className="flex items-center space-x-3 min-w-0">
+                    <div className="p-2 rounded-xl bg-purple-950/60 border border-purple-500/30 text-cyan-400 shrink-0">
                       <Laptop className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="text-sm font-bold text-white">Git CLI Quickstart & Clone Generator</h4>
                       <p className="text-[11px] text-slate-400">Select any repository to generate and copy instant terminal clone commands.</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <label className="text-[11px] font-mono text-slate-400">Select Repo:</label>
                     <select
                       value={selectedCliRepo.id}
@@ -1834,7 +1848,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                         const target = githubRepositories.find(r => r.id === e.target.value);
                         if (target) setSelectedCliRepo(target);
                       }}
-                      className="p-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-400"
+                      className="p-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-400 max-w-full"
                     >
                       {githubRepositories.map(r => (
                         <option key={r.id} value={r.id}>{r.name}</option>
@@ -1843,8 +1857,8 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   </div>
                 </div>
 
-                <div className="mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800/80 font-mono text-xs text-slate-300 relative group">
-                  <div className="flex justify-between items-start mb-2">
+                <div className="mt-4 p-3.5 sm:p-4 rounded-xl bg-slate-950 border border-slate-800/80 font-mono text-xs text-slate-300 relative group">
+                  <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                     <div className="flex items-center space-x-2 text-slate-500 text-[10px]">
                       <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
                       <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block" />
@@ -1870,15 +1884,15 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                     </button>
                   </div>
 
-                  <div className="space-y-1 text-slate-300">
+                  <div className="space-y-1 text-slate-300 overflow-x-auto">
                     <p className="text-slate-500"># 1. Clone repository from GitHub</p>
-                    <p><span className="text-cyan-400 font-bold">$ </span>git clone {selectedCliRepo.cloneUrl}</p>
+                    <p className="whitespace-nowrap"><span className="text-cyan-400 font-bold">$ </span>git clone {selectedCliRepo.cloneUrl}</p>
                     <p className="text-slate-500 pt-1"># 2. Navigate and install dependencies</p>
-                    <p><span className="text-cyan-400 font-bold">$ </span>cd {selectedCliRepo.name.replace(`${GITHUB_USERNAME}/`, '')}</p>
+                    <p className="whitespace-nowrap"><span className="text-cyan-400 font-bold">$ </span>cd {selectedCliRepo.name.replace(`${GITHUB_USERNAME}/`, '')}</p>
                     {selectedCliRepo.language === 'TypeScript' ? (
-                      <p><span className="text-cyan-400 font-bold">$ </span>npm install && npm run dev</p>
+                      <p className="whitespace-nowrap"><span className="text-cyan-400 font-bold">$ </span>npm install && npm run dev</p>
                     ) : (
-                      <p><span className="text-cyan-400 font-bold">$ </span>open index.html</p>
+                      <p className="whitespace-nowrap"><span className="text-cyan-400 font-bold">$ </span>open index.html</p>
                     )}
                   </div>
                 </div>
@@ -2036,7 +2050,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
           {activeNav === 'pricing' && (
             <div className="space-y-6">
               {/* Header Banner */}
-              <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-md ${
+              <div className={`p-5 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-md ${
                 theme === 'light' 
                   ? 'bg-gradient-to-r from-purple-50 via-white to-cyan-50 border-purple-200 shadow-sm' 
                   : 'bg-gradient-to-r from-purple-950/40 via-slate-900/60 to-cyan-950/40 border-purple-500/30 shadow-xl'
@@ -2061,7 +2075,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                       href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20am%20reviewing%20your%20Service%20Packages%20and%20want%20to%20place%20an%20order!"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-md hover:scale-105 transition-all flex items-center space-x-2 cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-105 text-slate-950 font-bold text-xs shadow-md transition-all duration-200 flex items-center space-x-2 cursor-pointer"
                     >
                       <Phone className="w-4 h-4" />
                       <span>WhatsApp Order Desk</span>
@@ -2226,7 +2240,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
               </div>
 
               {/* 4. AI Post & Reels Creation Services */}
-              <div className="p-6 rounded-3xl bg-gradient-to-br from-purple-950/50 via-slate-900 to-cyan-950/50 border border-cyan-500/40">
+              <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-purple-950/50 via-slate-900 to-cyan-950/50 border border-cyan-500/40">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 pb-4 border-b border-slate-800 gap-2">
                   <div>
                     <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-1">
@@ -2270,7 +2284,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                     href="https://wa.me/923000610586?text=Hi%20Fahad,%20I%20want%20to%20order%20AI%20Posts%20and%20AI%20Reels%20for%20my%20business!"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs shadow-md hover:scale-105 transition-all"
+                    className="w-full sm:w-auto text-center px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-105 text-slate-950 font-bold text-xs shadow-md transition-all duration-200"
                   >
                     Order AI Posts & Reels Now
                   </a>
@@ -2281,16 +2295,119 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
           )}
 
           {/* =========================================================================
-              FALLBACK / OTHER NAV VIEWS (Services, Case Studies, etc.)
+              VIEW: DEDICATED 6 CORE SERVICES EXPLORER
              ========================================================================= */}
-          {['services', 'case-studies', 'payments', 'blog', 'analytics', 'messages', 'reviews', 'faq', 'downloads'].includes(activeNav) && (
-            <div className={`p-8 rounded-3xl border text-center space-y-4 ${
-              theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0d1222] border-slate-800'
-            }`}>
-              <div className="w-12 h-12 rounded-2xl bg-purple-950/60 border border-purple-500/40 text-cyan-400 flex items-center justify-center mx-auto shadow-lg">
-                <Sparkles className="w-6 h-6 animate-pulse" />
+          {activeNav === 'services' && (
+            <div className="space-y-6">
+              <div className={`p-6 rounded-3xl border ${
+                theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0b101e] border-white/[0.08]'
+              }`}>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div className="text-xs font-mono text-sky-400 mb-1">Core Digital Services</div>
+                    <h2 className={`font-display text-xl sm:text-2xl font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                      Explore Dedicated Service Sections
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+                      Open any dedicated service directly on the live portfolio—shown one focused view at a time with workflows, visual tools, and service-specific FAQs.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => onNavigateToSection?.('services')}
+                    className="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-bold transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                  >
+                    Open Services Switcher
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                  {[
+                    {
+                      num: '01.',
+                      title: 'Web Development',
+                      target: 'service:web-development',
+                      desc: 'Frontend, backend, full-stack, e-commerce, responsive redesigns, API integrations & speed tuning.',
+                      highlights: ['12 Core Engineering Capabilities', 'Interactive Responsive Device Preview', 'Stack Architecture & Process Timeline']
+                    },
+                    {
+                      num: '02.',
+                      title: 'Complete SEO',
+                      target: 'service:complete-seo',
+                      desc: 'Technical SEO, On-Page SEO, Off-Page link profile checks & Local Business Profile optimization.',
+                      highlights: ['27 Structured SEO Checks', 'Audit & Organic Trajectory Dashboard', 'Downloadable 30-Point Checklist']
+                    },
+                    {
+                      num: '03.',
+                      title: 'Keyword Researching',
+                      target: 'service:keyword-researching',
+                      desc: 'Primary, secondary & long-tail keyword matrices, search intent clustering, CPC & competitor gaps.',
+                      highlights: ['Interactive Sample Keyword Dashboard', 'Volume, KD & CPC Visualizations', 'Topic Hub Clustering Explorer']
+                    },
+                    {
+                      num: '04.',
+                      title: 'Guest Posting',
+                      target: 'service:guest-posting',
+                      desc: 'Publisher research, website selection, DR/DA & traffic vetting, contextual links & placement reporting.',
+                      highlights: ['Quality Comparison Criteria', 'Honest Sample Tracking Sheet', 'Manual Niche Editorial Outreach']
+                    },
+                    {
+                      num: '05.',
+                      title: 'SEO Blogging',
+                      target: 'service:seo-blogging',
+                      desc: 'SEO blog writing, content research, topic planning, blog structure & blogging website builds.',
+                      highlights: ['Interactive 4-Part Article Anatomy', 'Downloadable Sample Markdown', 'Blogging Website Packages (PKR 15k–30k)']
+                    },
+                    {
+                      num: '06.',
+                      title: 'Complete AI',
+                      target: 'service:complete-ai',
+                      desc: 'AI images, animated & 3D videos, AI-assisted websites, content creation, chatbots & automations.',
+                      highlights: ['AI Image & 3D Video Gallery', 'AI Website & Automation Flow', '6 Practical AI Business Pillars']
+                    }
+                  ].map((item) => (
+                    <div
+                      key={item.num}
+                      className={`p-5 rounded-2xl border flex flex-col justify-between gap-4 ${
+                        theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#050811]/90 border-white/[0.08]'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-xs font-mono text-sky-400 font-semibold">{item.num}</div>
+                        <h3 className={`text-base font-bold mt-1 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{item.desc}</p>
+                        <ul className="mt-3 space-y-1 text-[11px] text-slate-300">
+                          {item.highlights.map((h) => (
+                            <li key={h}>· {h}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onNavigateToSection?.(item.target)}
+                        className="w-full py-2 px-3 rounded-xl bg-white/[0.06] hover:bg-sky-400 text-slate-200 hover:text-slate-950 border border-white/[0.08] text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        Open {item.title} →
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <h2 className={`text-xl font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+            </div>
+          )}
+
+          {/* =========================================================================
+              FALLBACK / OTHER NAV VIEWS (Case Studies, Payments, etc.)
+             ========================================================================= */}
+          {['case-studies', 'payments', 'blog', 'analytics', 'messages', 'reviews', 'faq', 'downloads'].includes(activeNav) && (
+            <div className={`p-8 rounded-3xl border text-center space-y-4 ${
+              theme === 'light' ? 'bg-white border-slate-200' : 'bg-[#0b101e] border-white/[0.08]'
+            }`}>
+              <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-400/25 text-sky-400 flex items-center justify-center mx-auto">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <h2 className={`font-display text-xl font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                 {navItems.find(n => n.id === activeNav)?.label}
               </h2>
               <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
@@ -2299,13 +2416,13 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
               <div className="flex justify-center gap-3 pt-2">
                 <button
                   onClick={() => setActiveNav('dashboard')}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold hover:bg-slate-700 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white/[0.06] border border-white/[0.08] text-slate-200 text-xs font-semibold hover:bg-white/[0.1] cursor-pointer"
                 >
                   Return to Dashboard
                 </button>
                 <button
                   onClick={onSwitchToPublic}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:scale-105 transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-xs font-bold hover:brightness-110 transition-all cursor-pointer"
                 >
                   View on Public Site
                 </button>
@@ -2325,10 +2442,11 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
         {isSearchOpen && (
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-xl bg-[#0e1424] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#0e1424] border border-slate-800 rounded-2xl shadow-2xl"
             >
               <div className="p-4 border-b border-slate-800 flex items-center space-x-3">
                 <Search className="w-5 h-5 text-cyan-400" />
@@ -2398,20 +2516,21 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
         {activeModal === 'problem' && (
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-[#0e1424] border border-purple-500/30 rounded-2xl shadow-2xl p-6 relative"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#0e1424] border border-purple-500/30 rounded-2xl shadow-2xl p-4 sm:p-6 relative"
             >
               <button 
                 onClick={() => setActiveModal(null)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5 text-purple-400" />
+              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2 pr-8">
+                <AlertCircle className="w-5 h-5 text-purple-400 shrink-0" />
                 <span>Register New Client Problem</span>
               </h3>
 
@@ -2428,7 +2547,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="text-slate-400 font-mono block mb-1">Category</label>
                     <select
@@ -2507,20 +2626,21 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
         {activeModal === 'invoice' && (
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md bg-[#0e1424] border border-emerald-500/30 rounded-2xl shadow-2xl p-6 relative"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-[#0e1424] border border-emerald-500/30 rounded-2xl shadow-2xl p-4 sm:p-6 relative"
             >
               <button 
                 onClick={() => setActiveModal(null)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                <Receipt className="w-5 h-5 text-emerald-400" />
+              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2 pr-8">
+                <Receipt className="w-5 h-5 text-emerald-400 shrink-0" />
                 <span>Create Client Invoice</span>
               </h3>
 
@@ -2548,7 +2668,7 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="text-slate-400 font-mono block mb-1">Amount ($ USD)</label>
                     <input
@@ -2601,10 +2721,11 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
         {selectedProblem && (
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-[#0e1424] border border-cyan-500/40 rounded-2xl shadow-2xl p-6 relative"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#0e1424] border border-cyan-500/40 rounded-2xl shadow-2xl p-4 sm:p-6 relative"
             >
               <button 
                 onClick={() => setSelectedProblem(null)}
@@ -2702,25 +2823,26 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
         {selectedRepoModal && (
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-[#0e1424] border border-purple-500/40 rounded-2xl shadow-2xl p-6 relative space-y-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#0e1424] border border-purple-500/40 rounded-2xl shadow-2xl p-4 sm:p-6 relative space-y-4"
             >
               <button 
                 onClick={() => setSelectedRepoModal(null)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center space-x-3">
-                <div className="p-2.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-cyan-400">
+              <div className="flex items-start space-x-3 pr-8">
+                <div className="p-2.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-cyan-400 shrink-0">
                   <Github className="w-6 h-6" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-white font-mono">{selectedRepoModal.name}</h3>
-                  <div className="flex items-center space-x-2 mt-1">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-bold text-white font-mono break-words">{selectedRepoModal.name}</h3>
+                  <div className="flex flex-wrap items-center gap-2 mt-1">
                     <span className="inline-flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
                       <span 
                         className="w-2 h-2 rounded-full inline-block mr-1"
@@ -2783,13 +2905,14 @@ export default function DashboardView({ onSwitchToPublic, onNavigateToSection }:
       <AnimatePresence>
         {showNotificationToast && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 30 }}
-            className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 border border-cyan-500/40 text-cyan-300 text-xs font-semibold shadow-2xl flex items-center space-x-2"
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 max-w-[calc(100vw-2rem)] px-4 py-3 rounded-2xl bg-slate-900 border border-cyan-500/40 text-cyan-300 text-xs font-semibold shadow-2xl flex items-center space-x-2"
           >
-            <Sparkles className="w-4 h-4 text-cyan-400" />
-            <span>{showNotificationToast}</span>
+            <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+            <span className="break-words">{showNotificationToast}</span>
           </motion.div>
         )}
       </AnimatePresence>
